@@ -16,7 +16,7 @@ PROJECT_FILES = {
     "content/legacy_snapshot.json", "media/og-card-original.png", "media/profile.jpg",
     "media/profile.png", "media/profile.webp", "media/cv-en.pdf", "media/cv-tr.pdf",
     "assets/style.css", "assets/site.js", "assets/theme.js", "assets/favicon.svg",
-    "assets/restore.css", "assets/DejaVu-LICENSE.txt", "assets/DejaVuSans.ttf",
+    "assets/restore.css", "assets/analytics.js", "tools/citations.py", "content/citation_metrics.json", "tests/test_metrics.py", "assets/DejaVu-LICENSE.txt", "assets/DejaVuSans.ttf",
     "assets/DejaVuSans-Bold.ttf", "tools/build.py", "tools/cv.py",
     "tools/editor.py", "tools/editor.html", "tools/editor.js", "tools/editor.css",
     "tools/publish.py", "tools/restore_legacy.py", "tools/update_scholar.py",

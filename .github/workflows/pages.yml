@@ -36,17 +36,24 @@ jobs:
         run: |
           pip install -r requirements-scholar.txt
           timeout 150 python tools/update_scholar.py
+      - name: Refresh DOI citation snapshot
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
+        run: python tools/citations.py
       - name: Validate and build
         run: |
           python tools/build.py
           python -m unittest discover -s tests -v
       - name: Save refreshed snapshot
         run: |
-          if ! git diff --quiet -- content/site.json; then
+          if [ -n "$(git status --porcelain -- content/site.json content/citation_metrics.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add content/site.json
-            git commit -m "Refresh dated Scholar snapshot"
+            if [ -f content/citation_metrics.json ]; then git add content/citation_metrics.json; fi
+            git commit -m "Refresh dated citation snapshots"
             git push origin HEAD:main
           fi
       - uses: actions/upload-pages-artifact@v3

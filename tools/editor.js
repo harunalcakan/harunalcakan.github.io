@@ -10,7 +10,7 @@ const groups=[
  ["media","Fotoğraf ve CV","Fotoğraf yükleyin. Özel CV yüklenmezse akademik kayıtlarınızdan otomatik PDF oluşturulur."],
  ["settings","Site ve metrikler","Site adresi, renk tercihi ve tarihli Scholar verisi."]
 ];
-const labels={site:"Site",name:"Ad / başlık",title:"Ünvan / başlık",email:"E-posta",links:"Akademik bağlantılar",baseUrl:"Site adresi (HTTPS)",accent:"Vurgu rengi",affiliation:"Kurum",location:"Konum",lead:"Kısa araştırma özeti",bio:"Biyografi",focus:"Güncel araştırma odağı",education:"Eğitim",workExperience:"Akademik deneyim",teaching:"Öğretim",thesis:"Tez",degree:"Derece",institution:"Kurum",year:"Yıl / dönem",description:"Açıklama",course:"Ders",role:"Görev",researchAreas:"Araştırma alanları",projects:"Projeler",researchInterests:"Araştırma ilgileri",methods:"Yöntemler",topics:"Alt başlıklar",id:"Benzersiz kimlik (harf/rakam/tire)",type:"Tür",period:"Tarih aralığı",status:"Durum",code:"Proje kodu",publications:"Yayınlar",articles:"Hakemli makaleler",conferences:"Konferans bildirileri",apa_citation:"Tam kaynakça",doi_link:"DOI adresi",researchArea:"Araştırma kategorisi",journal:"Dergi",venue:"Kongre adı, yer ve tarih",software:"Bilimsel yazılım",acronym:"Açılım",features:"Özellikler / kapsam",link:"Bağlantı",en:"English",tr:"Türkçe",news:"Haberler",literatureNotes:"Okuma notları",summary:"Özet",date:"Tarih",scholar:"Scholar kaydı",updatedAt:"Veri tarihi (ISO YYYY-MM-DD)",citations:"Kayıtlı atıf sayısı",hIndex:"h-index",i10Index:"i10-index",source:"Kaynak",scholarId:"Scholar kimliği",computational:"Hesaplamalı",experimental:"Deneysel",hardware:"Donanım",statusAsOf:"Durum kayıt tarihi (YYYY-MM-DD; güncellerken değiştirin)",notesIntro:"Okuma notları giriş metni",notesEmpty:"Henüz not yok metni",language:"Dil",subject:"Konu",degreeLabel:"Derece başlığı"};
+const labels={site:"Site",name:"Ad / başlık",title:"Ünvan / başlık",email:"E-posta",links:"Akademik bağlantılar",baseUrl:"Site adresi (HTTPS)",accent:"Vurgu rengi",affiliation:"Kurum",location:"Konum",lead:"Kısa araştırma özeti",bio:"Biyografi",focus:"Güncel araştırma odağı",education:"Eğitim",workExperience:"Akademik deneyim",teaching:"Öğretim",thesis:"Tez",degree:"Derece",institution:"Kurum",year:"Yıl / dönem",description:"Açıklama",course:"Ders",role:"Görev",researchAreas:"Araştırma alanları",projects:"Projeler",researchInterests:"Araştırma ilgileri",methods:"Yöntemler",topics:"Alt başlıklar",id:"Benzersiz kimlik (harf/rakam/tire)",type:"Tür",period:"Tarih aralığı",status:"Durum",code:"Proje kodu",publications:"Yayınlar",articles:"Hakemli makaleler",conferences:"Konferans bildirileri",apa_citation:"Tam kaynakça",doi_link:"DOI adresi",researchArea:"Araştırma kategorisi",journal:"Dergi",venue:"Kongre adı, yer ve tarih",software:"Bilimsel yazılım",acronym:"Açılım",features:"Özellikler / kapsam",link:"Bağlantı",en:"English",tr:"Türkçe",news:"Haberler",literatureNotes:"Okuma notları",summary:"Özet",date:"Tarih",scholar:"Scholar kaydı",updatedAt:"Veri tarihi (ISO YYYY-MM-DD)",citations:"Kayıtlı atıf sayısı",hIndex:"h-index",i10Index:"i10-index",source:"Kaynak",scholarId:"Scholar kimliği",computational:"Hesaplamalı",experimental:"Deneysel",hardware:"Donanım",goatcounterCode:"GoatCounter site kodu (kullanıcı adı; boşsa ölçüm kapalı)",publicVisitCounter:"Canlı sitede toplam ziyaret rozetini göster",statusAsOf:"Durum kayıt tarihi (YYYY-MM-DD; güncellerken değiştirin)",notesIntro:"Okuma notları giriş metni",notesEmpty:"Henüz not yok metni",language:"Dil",subject:"Konu",degreeLabel:"Derece başlığı"};
 const templates={education:{degree:"",institution:"",year:"",description:""},workExperience:{role:"",institution:"",year:"",description:""},teaching:{course:""},researchAreas:{id:"new-area",title:"",description:"",topics:[]},topics:{title:"",description:""},projects:{code:"",type:"",role:"",title:"",period:"",status:"",statusAsOf:""},articles:{title:"",researchArea:"",journal:"",citations:"",year:new Date().getFullYear(),apa_citation:"",doi_link:""},conferences:{year:new Date().getFullYear(),title:"",researchArea:"",venue:"",link:""},software:{name:"",status:"development",acronym:"",en:{description:"",features:[]},tr:{description:"",features:[]},link:""},news:{title:"",date:"",summary:"",link:""},literatureNotes:{title:"",date:"",summary:"",link:""}};
 let state,token,assets,uploads={},current="identity",dirty=false;
 const setDirty=()=>{dirty=true;$("status").textContent="Kaydedilmemiş değişiklikler var.";};
@@ -37,8 +37,8 @@ function field(object,key){
  }
  let inp;
  const label=el("label","",title(key));const id="f-"+Math.random().toString(36).slice(2);label.htmlFor=id;
- if(key==="accent"||key==="status"&&["development","released","draft"].includes(value)){
-   inp=el("select");const opts=key==="accent"?{"teal":"Turkuaz","blue":"Mavi","violet":"Mor"}:{"development":"Geliştirme aşamasında","released":"Yayımlandı","draft":"Fikir aşaması"};
+ if(key==="publicVisitCounter"||key==="accent"||key==="status"&&["development","released","draft"].includes(value)){
+   inp=el("select");const opts=key==="publicVisitCounter"?{"off":"Hayır — yalnız yönetim panelinde izle","on":"Evet — sitede de göster"}:key==="accent"?{"teal":"Turkuaz","blue":"Mavi","violet":"Mor"}:{"development":"Geliştirme aşamasında","released":"Yayımlandı","draft":"Fikir aşaması"};
    for(const [v,t] of Object.entries(opts)){const op=el("option","",t);op.value=v;inp.append(op)}inp.value=value;
  }else if(typeof value==="number"||key==="citations"){inp=el("input");inp.type="number";inp.min=0;inp.step=1;inp.value=value;}
  else if(["bio","description","focus","lead","apa_citation","venue","summary","title"].includes(key)||String(value).length>90){inp=el("textarea");inp.value=value??"";inp.rows=String(value).length>180?4:2;}
@@ -64,7 +64,23 @@ function render(){
  case "software":showKeys(form,state,["software"]);break;
  case "notes":form.append(localFields(["news","notesIntro","notesEmpty","literatureNotes"]));break;
  case "media":form.append(mediaField("profile","image/jpeg,image/png,image/webp","Profil fotoğrafı"),mediaField("cv-en","application/pdf","İngilizce CV (özel PDF)"),mediaField("cv-tr","application/pdf","Türkçe CV (özel PDF)"));break;
- case "settings":showKeys(form,state.site,["baseUrl","accent"]);showKeys(form,state,["scholar"]);break;
+ case "settings":{
+  showKeys(form,state.site,["baseUrl","accent"]);showKeys(form,state,["scholar"]);
+  state.site.goatcounterCode??="";state.site.publicVisitCounter??="off";
+  const block=el("fieldset");block.append(el("legend","","Ziyaret istatistikleri"));
+  block.append(el("p","hint","GoatCounter ücretsiz hesabındaki site kodunu gir. Kaydet ve yayımla. Aynı oturumdaki sayfa yenileme ve gezinmeler tek ziyaret olarak ölçülür."));
+  const link=(url,label)=>{const a=el("a","secondary",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;};
+  block.append(field(state.site,"goatcounterCode"),field(state.site,"publicVisitCounter"));
+  const links=el("div","actions");
+  links.append(link("https://www.goatcounter.com/signup","GoatCounter hesabı oluştur"));
+  const code=state.site.goatcounterCode;
+  if(/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(code)){
+    links.append(link("https://"+code+".goatcounter.com/","İstatistikleri aç ↗"));
+    try{const site=new URL(state.site.baseUrl);if(site.protocol==="https:"){site.hash="toggle-goatcounter";links.append(link(site.href,"Kendi tarayıcımda sayımı aç/kapat ↗"));}}catch{}
+  }
+  block.append(links,el("p","hint","Kendi tarayıcını sayım dışında bırakmak için yukarıdaki bağlantıyı bir kez kullan. Her kullandığında tercih tersine döner. Her yeni tarayıcıda bu ayarı yapabilirsin. Site üzerindeki sayaç için GoatCounter ayarlarından ziyaret sayısının herkese açık gösterimine izin ver."));
+  form.append(block);break;
+ }
  }
 }
 async function setup(){

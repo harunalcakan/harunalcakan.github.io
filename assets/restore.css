@@ -26,3 +26,13 @@
  .js nav.open {display:flex}
  nav a {padding:9px 12px}
 }
+
+/* Citation signal: always larger than journal and subject metadata. */
+.publication-metadata{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.publication-metadata .pub-badges{flex:1 1 290px}
+.publication-metadata .pub-badges .chips{margin:0}
+.citation-badge{display:inline-flex;flex-direction:column;gap:2px;padding:9px 13px;border:1px solid var(--terminal,var(--accent));border-radius:6px;background:var(--surface);color:var(--ink);min-width:132px}
+.citation-badge strong{font-family:var(--mono);font-size:1.04rem;font-weight:750;color:var(--terminal,var(--accent));line-height:1.3}
+.citation-badge small{font-size:.71rem;color:var(--muted);line-height:1.35}
+.visit-counter{font:600 .81rem var(--mono);color:var(--muted)}
+.visit-counter strong{color:var(--accent)}

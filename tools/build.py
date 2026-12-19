@@ -4,6 +4,7 @@ import argparse, html, json, re, shutil, tempfile
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
+from citations import doi_key, load_cache, usable
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +27,8 @@ def safe_url(x):
 def validate(d):
     if not isinstance(d,dict) or set(d.get("locales",{})) != set(LANGS): raise ValueError("English and Turkish locale records required.")
     s=d["site"]
+    if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?",s.get("goatcounterCode","")) and s.get("goatcounterCode"): raise ValueError("GoatCounter site kodu yalnız küçük harf, rakam ve tire olabilir.")
+    if s.get("publicVisitCounter","off") not in ("on","off"): raise ValueError("Ziyaretçi sayacı seçimi geçersiz.")
     if not safe_url(s["baseUrl"]) or urlsplit(s["baseUrl"]).scheme!="https": raise ValueError("Site base URL must be HTTPS.")
     if not s["name"].strip() or not re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+",s["email"]): raise ValueError("Valid name and email required.")
     for lang in LANGS:
@@ -69,20 +72,28 @@ def timeline(items,role):
 def link_list(d):
     names={"orcid":"ORCID","googleScholar":"Google Scholar","researchgate":"ResearchGate","github":"GitHub","linkedin":"LinkedIn"}
     return '<div class="profile-links">'+''.join(external(d["site"]["links"].get(k),v,"profile-link") for k,v in names.items())+'</div>'
-def pub_item(p,lang="en",locale=None,meta=False):
+def pub_item(p,lang="en",locale=None,meta=False,citation_metrics=None,article=False):
     t=LABEL[lang]; title=p["title"]; url=p.get("doi_link") or p.get("link") or p.get("researchgate_link")
-    badges=[]
+    badges=[]; citation=""
     if meta:
         if p.get("journal"): badges.append(p["journal"])
-        if p.get("citations") is not None and p.get("citations")!="":
-            badges.append(f'{t["recorded"]}: {p["citations"]}')
+        if article:
+            current=(citation_metrics or {}).get(doi_key(p.get("doi_link")))
+            if usable(current):
+                label=("Citations" if lang=="en" else "Atıf")+f': {current["count"]}'
+                detail=f'Semantic Scholar · {current["updatedAt"]}'
+            elif p.get("citations") not in (None,""):
+                label=f'{t["recorded"]}: {p["citations"]}';detail="Saved record" if lang=="en" else "Kayıtlı veri"
+            else:
+                label="Citations: —" if lang=="en" else "Atıf: —";detail="Awaiting data" if lang=="en" else "Veri bekleniyor"
+            citation=f'<div class="citation-badge"><strong>{esc(label)}</strong><small>{esc(detail)}</small></div>'
         if p.get("researchArea"):
             area=next((x for x in (locale or {}).get("researchAreas",[]) if x["id"]==p["researchArea"]),None)
             if area: badges.append(area["title"])
-    return '<article class="pub"><h3>'+ (external(url,title) if safe_url(url) else esc(title))+'</h3><p class="muted">'+esc(p.get("apa_citation",p.get("venue","")))+'</p>'+ (f'<p class="pub-link">{external(url,"DOI ↗")}</p>' if safe_url(url) and p.get("doi_link") else "")+(f'<div class="pub-badges">{chips(badges)}</div>' if badges else "")+'</article>'
-def pub_groups(items,lang,locale):
+    return '<article class="pub"><h3>'+ (external(url,title) if safe_url(url) else esc(title))+'</h3><p class="muted">'+esc(p.get("apa_citation",p.get("venue","")))+'</p>'+ (f'<p class="pub-link">{external(url,"DOI ↗")}</p>' if safe_url(url) and p.get("doi_link") else "")+(f'<div class="publication-metadata">{citation}<div class="pub-badges">{chips(badges)}</div></div>' if citation or badges else "")+'</article>'
+def pub_groups(items,lang,locale,citation_metrics=None,article=False):
     years=sorted({int(x["year"]) for x in items},reverse=True)
-    return ''.join(f'<div class="year-block"><h3 class="year">{year}</h3><div>'+''.join(pub_item(p,lang,locale,True) for p in items if int(p["year"])==year)+'</div></div>' for year in years)
+    return ''.join(f'<div class="year-block"><h3 class="year">{year}</h3><div>'+''.join(pub_item(p,lang,locale,True,citation_metrics,article) for p in items if int(p["year"])==year)+'</div></div>' for year in years)
 def scholar_note(d,lang,full=False):
     t=LABEL[lang]; scholar=d.get("scholar",{})
     if not scholar.get("updatedAt"): return ""
@@ -137,8 +148,8 @@ def content(d,lang,page,media):
         return heading(t["research"],l["focus"])+sec(t["areas"],areas)+sec(t["projects"],projects)+sec(t["methods"],methods)+sec("Research interests" if lang=="en" else "Araştırma ilgileri",chips(l["researchInterests"]))+digital_ideas(d,lang)
     if page=="publications":
         metric=scholar_note(d,lang,True)
-        citation_note=f'<p class="small muted">{t["citation_note"]}</p>' if any(p.get("citations") is not None for p in pub["articles"]) else ""
-        return heading(t["publications"])+f'<div class="actions">{a("#articles",t["articles"],"button secondary")}{a("#conferences",t["conferences"],"button secondary")}{external(s["links"].get("googleScholar"),"Google Scholar ↗","button secondary")}</div><section id="articles" class="section"><h2>{t["articles"]} <span class="count">{len(pub["articles"])}</span></h2>{citation_note}{pub_groups(pub["articles"],lang,l)}</section><section id="conferences" class="section"><h2>{t["conferences"]} <span class="count">{len(pub["conferences"])}</span></h2>{pub_groups(pub["conferences"],lang,l)}</section>'+metric
+        citation_note=f'<p class="small muted">{esc("Article citations: Semantic Scholar, updated weekly when available. Saved records remain visible if a refresh fails." if lang=="en" else "Makale atıfları: Semantic Scholar, erişilebildiğinde haftalık güncelleme. Veri alınamazsa kayıtlı değerler gösterilir.")}</p>'
+        return heading(t["publications"])+f'<div class="actions">{a("#articles",t["articles"],"button secondary")}{a("#conferences",t["conferences"],"button secondary")}{external(s["links"].get("googleScholar"),"Google Scholar ↗","button secondary")}</div><section id="articles" class="section"><h2>{t["articles"]} <span class="count">{len(pub["articles"])}</span></h2>{citation_note}{pub_groups(pub["articles"],lang,l,d.get("_citation_metrics",{}),True)}</section><section id="conferences" class="section"><h2>{t["conferences"]} <span class="count">{len(pub["conferences"])}</span></h2>{pub_groups(pub["conferences"],lang,l)}</section>'+metric
     if page=="software":
         items=''.join(f'<article class="software-card"><div class="software-top"><span class="software-mark" aria-hidden="true">{esc(x["name"][:2].upper())}</span><span class="status {esc(x["status"])}">{t[{"development":"dev","released":"released","draft":"draft"}[x["status"]]]}</span></div><h2>{esc(x["name"])}</h2><p class="small muted">{esc(x.get("acronym"))}</p><p>{esc(x[lang]["description"])}</p>{chips(x[lang]["features"])}{external(x.get("link"),("Project ↗" if lang=="en" else "Proje ↗"),"text-link")}</article>' for x in d["software"] if x["status"]!="draft")
         return heading(t["software"],t["software_intro"])+f'<div class="software-grid">{items}</div>'+digital_ideas(d,lang)
@@ -148,6 +159,15 @@ def content(d,lang,page,media):
         return heading(t["cv"],t["cvintro"])+f'<div class="actions no-print">{download}<button class="button secondary" id="print-cv" type="button">{t["print"]}</button></div><article class="cv-sheet"><h2>{esc(s["name"])}</h2><p>{esc(l["title"])}<br>{esc(l["affiliation"])}<br>{esc(s["email"])}</p>'+sec(t["education"],timeline(l["education"],"degree"))+sec(t["work"],timeline(l["workExperience"],"role"))+sec(t["teaching"],chips([x["course"] for x in l["teaching"]]))+sec(t["thesis"], f'<p>{esc(l["thesis"]["title"])} ({esc(l["thesis"]["year"])})</p>')+sec(t["projects"],''.join(f'<article class="pub"><h3>{esc(x["code"])} · {esc(x["role"])}</h3><p>{esc(x["title"])}</p><p class="muted">{esc(x["period"])}</p></article>' for x in l["projects"]))+sec(t["software"],''.join(f'<article class="pub"><h3>{esc(x["name"])} · {t[{"development":"dev","released":"released"}[x["status"]]]}</h3><p>{esc(x[lang]["description"])}</p></article>' for x in d["software"] if x["status"]!="draft"))+sec(t["articles"],''.join(pub_item(p,lang,l) for p in pub["articles"]))+sec(t["conferences"],''.join(pub_item(p,lang,l) for p in pub["conferences"]))+sec(t["methods"],chips(l["methods"]["computational"]+l["methods"]["experimental"]+l["methods"]["software"]))+'</article>'
     notes=l["literatureNotes"]; return heading(t["notes"],l.get("notesIntro",t["notes_intro"]))+(notes_list(notes,lang) if notes else f'<p class="muted">{esc(l.get("notesEmpty",t["no_notes"]))}</p>')
 
+def analytics_markup(d,lang,prefix):
+    site=d["site"];code=site.get("goatcounterCode","")
+    if not code:return "", "", ""
+    base=urlsplit(site["baseUrl"]);origin=f"{base.scheme}://{base.netloc}"
+    settings=f' data-analytics-code="{esc(code)}" data-analytics-origin="{esc(origin)}"'
+    script=f'<script src="{prefix}assets/analytics.js" defer></script>'
+    label="Site visits" if lang=="en" else "Site ziyaretleri"
+    counter=f'<span class="visit-counter" id="visit-counter" hidden>{esc(label)}: <strong id="visit-count">—</strong></span>' if site.get("publicVisitCounter")=="on" else ""
+    return settings,script,counter
 def render(d,lang,page,media):
     l=d["locales"][lang]; t=LABEL[lang]; s=d["site"]; base=s["baseUrl"]; p="../" if lang=="tr" else ""; other="tr" if lang=="en" else "en"; otherurl=("tr/" if lang=="en" else "../")+local(page)
     title=s["name"]+" — "+(l["title"] if page=="index" else t[page]); description=l["bio"] if page=="index" else f'{t[page]} — {s["name"]}. {l["lead"]}.'
@@ -159,23 +179,24 @@ def render(d,lang,page,media):
         schema["@graph"] += [{"@type":"ScholarlyArticle","name":x["title"],"datePublished":str(x["year"]),"url":safe_url(x.get("doi_link",""))} for x in d["publications"]["articles"] if safe_url(x.get("doi_link",""))]
     schema_json=json.dumps(schema,ensure_ascii=False).replace("<","\\u003c")
     noindex='<meta name="robots" content="noindex">' if page=="notes" and not l["literatureNotes"] else ""
+    analytics_attr,analytics_script,visit_counter=analytics_markup(d,lang,p)
     return f'''<!doctype html>
-<html lang="{lang}" data-accent="{esc(s.get("accent","teal"))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(description)}">{noindex}
+<html lang="{lang}" data-accent="{esc(s.get("accent","teal"))}"{analytics_attr}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(description)}">{noindex}
 <link rel="canonical" href="{esc(absurl)}"><link rel="alternate" hreflang="en" href="{esc(canonical(base,"en",page))}"><link rel="alternate" hreflang="tr" href="{esc(canonical(base,"tr",page))}"><link rel="alternate" hreflang="x-default" href="{esc(canonical(base,"en",page))}">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(absurl)}"><meta property="og:image" content="{esc(og)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{esc(og)}"><script type="application/ld+json">{schema_json}</script>
-<link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml"><script src="{p}assets/theme.js"></script><link rel="stylesheet" href="{p}assets/style.css"><link rel="stylesheet" href="{p}assets/restore.css"><script src="{p}assets/site.js" defer></script></head>
+<link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml"><script src="{p}assets/theme.js"></script><link rel="stylesheet" href="{p}assets/style.css"><link rel="stylesheet" href="{p}assets/restore.css"><script src="{p}assets/site.js" defer></script>{analytics_script}</head>
 <body><a class="skip" href="#main">{t["skip"]}</a><header class="topbar"><div class="nav-shell"><a class="brand" href="index.html">{esc(s["name"])}<span class="cursor" aria-hidden="true">_</span></a><nav id="navigation" aria-label="{t["menu"]}">{nav_links}</nav><div class="switches"><a class="lang-switch" hreflang="{other}" lang="{other}" href="{otherurl}" aria-label="{'Türkçe' if lang=='en' else 'English'}"><span class="{'active' if lang=='en' else ''}">EN</span><span class="{'active' if lang=='tr' else ''}">TR</span></a><button class="theme-toggle" type="button" id="theme-toggle" aria-label="{t["theme"]}"><span id="theme-icon" aria-hidden="true">◐</span></button><button class="menu-toggle" id="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="{t["menu"]}">☰</button></div></div></header>
 <main id="main" class="container {'cv-page' if page=='cv' else ''}">{content(d,lang,page,media)}</main>
-<footer><div class="container footer-inner"><span>© {date.today().year} {esc(s["name"])}</span><span>{a("mailto:"+s["email"],s["email"])}</span><span>{a("cv.html",t["cv"])} · {a("contact.html",t["contact"])}</span></div></footer></body></html>'''
+<footer><div class="container footer-inner"><span>© {date.today().year} {esc(s["name"])}</span><span>{a("mailto:"+s["email"],s["email"])}</span><span>{a("cv.html",t["cv"])} · {a("contact.html",t["contact"])}</span>{visit_counter}</div></footer></body></html>'''
 def build(source=ROOT/"content/site.json", media=ROOT/"media", output=ROOT/"public"):
-    d=read_data(source); output=Path(output); output.mkdir(parents=True,exist_ok=True)
+    d=read_data(source); d["_citation_metrics"]=load_cache(); output=Path(output); output.mkdir(parents=True,exist_ok=True)
     for lang in LANGS:
         folder=output/("tr" if lang=="tr" else ""); folder.mkdir(exist_ok=True)
         for page in PAGES: (folder/local(page)).write_text(render(d,lang,page,media),encoding="utf-8")
         for old,target in (("portfolio","research"),("projects","research"),("tools","software")):
             (folder/local(old)).write_text(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={local(target)}"><link rel="canonical" href="{esc(canonical(d["site"]["baseUrl"],lang,target))}"><title>{esc(LABEL[lang][target])}</title></head><body><a href="{local(target)}">{esc(LABEL[lang][target])}</a></body></html>',encoding="utf-8")
     asset=output/"assets"; asset.mkdir(exist_ok=True); (asset/"images").mkdir(exist_ok=True); (asset/"cv").mkdir(exist_ok=True)
-    for name in ["style.css","restore.css","site.js","theme.js","favicon.svg"]: shutil.copy2(ROOT/"assets"/name,asset/name)
+    for name in ["style.css","restore.css","site.js","analytics.js","theme.js","favicon.svg"]: shutil.copy2(ROOT/"assets"/name,asset/name)
     shutil.copy2(media/"og-card-original.png",asset/"images/og-card.png")
     for ext in (".jpg",".png",".webp"):
         src=media/("profile"+ext); dest=asset/"images"/src.name
