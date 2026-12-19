@@ -16,7 +16,7 @@ python tools/editor.py
 Open **http://127.0.0.1:8765/** in Windows Chrome/Edge. WSL localhost forwarding normally works. Use `--port 8766` if needed. Ctrl+C stops the local editor. Never expose the editor via tunneling, port forwarding to the internet or changing its loopback bind.
 
 ### Updating content
-Select a section, edit text, add/reorder/remove records, select accent color, upload a real photo (JPG/PNG/WebP, max 8 MB) or an official PDF CV (up to 10 MB per language). Click **Kaydet ve önizlemeyi oluştur**. The local preview is rebuilt, existing source/media are backed up to .local-backups/, and the repository is NOT pushed automatically. The auto-generated PDF CV refreshes on every build; an uploaded official CV overrides it until removed. Please review all public data/photos/CVs before uploading. No user image has been fabricated; initials are shown until a photo is supplied.
+Select a section, edit text, add/reorder/remove records, select accent color, upload a real photo (JPG/PNG/WebP, max 8 MB) or an official PDF CV (up to 10 MB per language). Click **Kaydet ve önizlemeyi oluştur**. The local preview is rebuilt, existing source/media are backed up to .local-backups/, and the repository is NOT pushed automatically. **Kaydet ve yayımla** saves current edits and commits and pushes the maintained portfolio files, including the initial patch, with no terminal steps. It synchronizes remote Scholar updates and leaves unrelated untracked files untouched. Real conflicting simultaneous edits still require reconciliation. The auto-generated PDF CV refreshes on every build; an uploaded official CV overrides it until removed. Please review all public data/photos/CVs before uploading. No user image has been fabricated; initials are shown until a photo is supplied.
 
 - Source: content/site.json (shared papers; separate bilingual profile/research)
 - Media: media/ (photo and optional PDF; these become public intentionally)
@@ -24,13 +24,13 @@ Select a section, edit text, add/reorder/remove records, select accent color, up
 - Local editor: tools/editor.py and tools/editor.* (not deployed)
 - Static CSS/JS: assets/
 - Existing links: /portfolio.html and /projects.html map to Research, /tools.html to Software. /index.html, /about.html, /research.html, /publications.html, /notes.html and /contact.html remain supported.
-- Metrics: dated Scholar snapshot; homepage counts derived from publication lists, not from Scholar. Optional weekly refresh is best-effort; failure leaves prior snapshot visibly dated; citations are not represented as live. Manual metric edits available in Settings.
-- Articles and conference titles/citations preserved; official updates should be entered only after verifying publication status. Old placeholder software names are retained as non-public draft data. Empty notes/news stay hidden.
+- Metrics: dated Scholar snapshot; homepage article/conference counts are derived from publication lists; dated Scholar citation/h-index metrics are also displayed. Optional weekly refresh is best-effort; failure leaves prior snapshot visibly dated; citations are not represented as live. Manual metric edits available in Settings.
+- Articles and conference titles/citations preserved; official updates should be entered only after verifying publication status. Original concept-stage ideas are visible separately from active software. Reading Notes is always navigable, while empty news and the homepage notes preview remain hidden.
 
 ### Publish using GitHub Pages
-1. Keep a local clone and back up your current working tree. Replace tracked legacy project files with the contents of this package (excluding public/, .local-backups/ and .venv/). Preserve .git/. Review git status and git diff; never force push.
+1. Keep a local clone and back up your current working tree. For the recovery patch, extract only the patch files into the existing v2 checkout and run python tools/restore_legacy.py once. This preserves edited content/media and records a local JSON backup. Preserve .git/. Review git status and git diff; never force push.
 2. In repository Settings → Pages, select **GitHub Actions** as the Source. For a private repository, GitHub Pages requires an eligible plan (e.g. GitHub Pro). Check that Pages is enabled before pushing.
-3. Commit reviewed changes on main and push normally. Workflow pages.yml builds, validates and deploys only public/. Source, management tool, Git history, fonts used to generate PDFs and local backups are not published. Public HTML/CSS/JS and explicitly published media are visible to every website visitor.
+3. Commit reviewed changes on main and push normally. Workflow pages.yml builds, validates and deploys only public/. Source, management tool, Git history, fonts used to generate PDFs and local backups are not served by the website itself. A public Git repository remains separately visible. Public HTML/CSS/JS and explicitly published media are visible to every website visitor.
 4. If using another host (e.g. Cloudflare Pages), configure its build command to install requirements and run `python tools/build.py`, output directory public, and update the site base URL in the editor. Disable the GitHub Pages workflow if not using it. Verify custom/new URL canonical metadata.
 
 ### Optional manual Scholar update

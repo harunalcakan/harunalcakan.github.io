@@ -1,0 +1,28 @@
+/* Content restoration only: retain the selected classic theme and local typography. */
+@media screen {
+ .restored-metrics {grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:10px}
+ .restored-metrics>div,.restored-metrics>div:last-child {min-width:0;padding:14px 12px;gap:9px}
+ .scholar-note {margin:0 0 35px;line-height:1.6}
+ .pub-badges .chips {margin-top:8px}
+ .pub-badges .chips li {background:var(--surface);font-size:.76rem}
+ .ideas-intro {margin-bottom:16px}
+ .idea-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+ .idea-grid .panel {margin:0}
+ .idea-grid h3 {margin:12px 0 8px}
+ .method-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+ @media(max-width:620px) {
+  .restored-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .restored-metrics>div:last-child:nth-child(odd) {grid-column:1/-1}
+  .restored-metrics span {font-size:.78rem}
+  .scholar-note {margin-bottom:26px}
+ }
+}
+@media screen and (min-width:901px) and (max-width:1100px) {
+ .nav-shell {flex-wrap:wrap}
+ .switches {margin-left:auto}
+ .js .menu-toggle {display:grid}
+ .nav-shell nav {order:3;width:100%;padding:8px 0 3px;border-top:1px solid var(--line)}
+ .js nav {display:none}
+ .js nav.open {display:flex}
+ nav a {padding:9px 12px}
+}

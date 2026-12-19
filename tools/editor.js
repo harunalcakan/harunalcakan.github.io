@@ -5,13 +5,13 @@ const groups=[
  ["education","Eğitim ve deneyim","Eğitim, iş deneyimi, öğretim ve tez bilgileri."],
  ["research","Araştırma","Araştırma alanları, projeler, yöntemler ve ilgi alanları."],
  ["publications","Yayınlar","İki dilde ortak yayın kayıtları. Başlık ve bibliyografik bilgileri özgün dilinde saklayın."],
- ["software","Yazılımlar","Geliştirme durumu ve iki dilde açıklamalar. Fikir aşaması kamuya açık gösterilmez."],
- ["notes","Haberler ve notlar","Boş diziler site menüsünde ve ana sayfada görünmez."],
+ ["software","Yazılımlar","Geliştirme durumu ve iki dilde açıklamalar. Fikir aşaması ayrı bir bölümde gösterilir."],
+ ["notes","Haberler ve notlar","Okuma notları menüde bulunur; yeni notlar ana sayfada da görünür."],
  ["media","Fotoğraf ve CV","Fotoğraf yükleyin. Özel CV yüklenmezse akademik kayıtlarınızdan otomatik PDF oluşturulur."],
  ["settings","Site ve metrikler","Site adresi, renk tercihi ve tarihli Scholar verisi."]
 ];
-const labels={site:"Site",name:"Ad / başlık",title:"Ünvan / başlık",email:"E-posta",links:"Akademik bağlantılar",baseUrl:"Site adresi (HTTPS)",accent:"Vurgu rengi",affiliation:"Kurum",location:"Konum",lead:"Kısa araştırma özeti",bio:"Biyografi",focus:"Güncel araştırma odağı",education:"Eğitim",workExperience:"Akademik deneyim",teaching:"Öğretim",thesis:"Tez",degree:"Derece",institution:"Kurum",year:"Yıl / dönem",description:"Açıklama",course:"Ders",role:"Görev",researchAreas:"Araştırma alanları",projects:"Projeler",researchInterests:"Araştırma ilgileri",methods:"Yöntemler",topics:"Alt başlıklar",id:"Benzersiz kimlik (harf/rakam/tire)",type:"Tür",period:"Tarih aralığı",status:"Durum",code:"Proje kodu",publications:"Yayınlar",articles:"Hakemli makaleler",conferences:"Konferans bildirileri",apa_citation:"Tam kaynakça",doi_link:"DOI adresi",researchArea:"Araştırma kategorisi",journal:"Dergi",venue:"Kongre adı, yer ve tarih",software:"Bilimsel yazılım",acronym:"Açılım",features:"Özellikler / kapsam",link:"Bağlantı",en:"English",tr:"Türkçe",news:"Haberler",literatureNotes:"Okuma notları",summary:"Özet",date:"Tarih",scholar:"Scholar kaydı",updatedAt:"Veri tarihi (ISO YYYY-MM-DD)",citations:"Atıf",hIndex:"h-index",i10Index:"i10-index",source:"Kaynak",scholarId:"Scholar kimliği",computational:"Hesaplamalı",experimental:"Deneysel"};
-const templates={education:{degree:"",institution:"",year:"",description:""},workExperience:{role:"",institution:"",year:"",description:""},teaching:{course:""},researchAreas:{id:"new-area",title:"",description:"",topics:[]},topics:{title:"",description:""},projects:{code:"",type:"",role:"",title:"",period:"",status:""},articles:{title:"",researchArea:"",journal:"",year:new Date().getFullYear(),apa_citation:"",doi_link:""},conferences:{year:new Date().getFullYear(),title:"",researchArea:"",venue:"",link:""},software:{name:"",status:"development",acronym:"",en:{description:"",features:[]},tr:{description:"",features:[]},link:""},news:{title:"",date:"",summary:"",link:""},literatureNotes:{title:"",date:"",summary:"",link:""}};
+const labels={site:"Site",name:"Ad / başlık",title:"Ünvan / başlık",email:"E-posta",links:"Akademik bağlantılar",baseUrl:"Site adresi (HTTPS)",accent:"Vurgu rengi",affiliation:"Kurum",location:"Konum",lead:"Kısa araştırma özeti",bio:"Biyografi",focus:"Güncel araştırma odağı",education:"Eğitim",workExperience:"Akademik deneyim",teaching:"Öğretim",thesis:"Tez",degree:"Derece",institution:"Kurum",year:"Yıl / dönem",description:"Açıklama",course:"Ders",role:"Görev",researchAreas:"Araştırma alanları",projects:"Projeler",researchInterests:"Araştırma ilgileri",methods:"Yöntemler",topics:"Alt başlıklar",id:"Benzersiz kimlik (harf/rakam/tire)",type:"Tür",period:"Tarih aralığı",status:"Durum",code:"Proje kodu",publications:"Yayınlar",articles:"Hakemli makaleler",conferences:"Konferans bildirileri",apa_citation:"Tam kaynakça",doi_link:"DOI adresi",researchArea:"Araştırma kategorisi",journal:"Dergi",venue:"Kongre adı, yer ve tarih",software:"Bilimsel yazılım",acronym:"Açılım",features:"Özellikler / kapsam",link:"Bağlantı",en:"English",tr:"Türkçe",news:"Haberler",literatureNotes:"Okuma notları",summary:"Özet",date:"Tarih",scholar:"Scholar kaydı",updatedAt:"Veri tarihi (ISO YYYY-MM-DD)",citations:"Kayıtlı atıf sayısı",hIndex:"h-index",i10Index:"i10-index",source:"Kaynak",scholarId:"Scholar kimliği",computational:"Hesaplamalı",experimental:"Deneysel",hardware:"Donanım",statusAsOf:"Durum kayıt tarihi (YYYY-MM-DD; güncellerken değiştirin)",notesIntro:"Okuma notları giriş metni",notesEmpty:"Henüz not yok metni",language:"Dil",subject:"Konu",degreeLabel:"Derece başlığı"};
+const templates={education:{degree:"",institution:"",year:"",description:""},workExperience:{role:"",institution:"",year:"",description:""},teaching:{course:""},researchAreas:{id:"new-area",title:"",description:"",topics:[]},topics:{title:"",description:""},projects:{code:"",type:"",role:"",title:"",period:"",status:"",statusAsOf:""},articles:{title:"",researchArea:"",journal:"",citations:"",year:new Date().getFullYear(),apa_citation:"",doi_link:""},conferences:{year:new Date().getFullYear(),title:"",researchArea:"",venue:"",link:""},software:{name:"",status:"development",acronym:"",en:{description:"",features:[]},tr:{description:"",features:[]},link:""},news:{title:"",date:"",summary:"",link:""},literatureNotes:{title:"",date:"",summary:"",link:""}};
 let state,token,assets,uploads={},current="identity",dirty=false;
 const setDirty=()=>{dirty=true;$("status").textContent="Kaydedilmemiş değişiklikler var.";};
 const title=(key)=>labels[key]||key;
@@ -38,19 +38,19 @@ function field(object,key){
  let inp;
  const label=el("label","",title(key));const id="f-"+Math.random().toString(36).slice(2);label.htmlFor=id;
  if(key==="accent"||key==="status"&&["development","released","draft"].includes(value)){
-   inp=el("select");const opts=key==="accent"?{"teal":"Turkuaz","blue":"Mavi","violet":"Mor"}:{"development":"Geliştirme aşamasında","released":"Yayımlandı","draft":"Fikir aşaması (gizli)"};
+   inp=el("select");const opts=key==="accent"?{"teal":"Turkuaz","blue":"Mavi","violet":"Mor"}:{"development":"Geliştirme aşamasında","released":"Yayımlandı","draft":"Fikir aşaması"};
    for(const [v,t] of Object.entries(opts)){const op=el("option","",t);op.value=v;inp.append(op)}inp.value=value;
- }else if(typeof value==="number"){inp=el("input");inp.type="number";inp.value=value;}
+ }else if(typeof value==="number"||key==="citations"){inp=el("input");inp.type="number";inp.min=0;inp.step=1;inp.value=value;}
  else if(["bio","description","focus","lead","apa_citation","venue","summary","title"].includes(key)||String(value).length>90){inp=el("textarea");inp.value=value??"";inp.rows=String(value).length>180?4:2;}
  else{inp=el("input");inp.value=value??"";if(key.includes("link")||["baseUrl","orcid","googleScholar","linkedin","github","researchgate"].includes(key))inp.type="url";}
- inp.id=id;inp.addEventListener("input",()=>{object[key]=typeof value==="number"?Number(inp.value):inp.value;setDirty()});box.append(label,inp);return box;
+ inp.id=id;inp.addEventListener("input",()=>{object[key]=key==="citations"&&inp.value===""?"":typeof value==="number"||key==="citations"?Number(inp.value):inp.value;setDirty()});box.append(label,inp);return box;
 }
 function showKeys(parent,obj,keys){keys.forEach(k=>{if(Object.hasOwn(obj,k))parent.append(field(obj,k))});}
 function localFields(keys){const wrap=el("div","localized");for(const language of ["en","tr"]){const pane=el("div");pane.append(el("h2","",title(language)));showKeys(pane,state.locales[language],keys);wrap.append(pane)}return wrap}
 function mediaField(key,accept,name){
  const card=el("div","upload-row");card.append(el("h2","",name),el("p","hint",uploads[key]===null?"Kaldırılacak":uploads[key]?"Yeni dosya seçildi":assets[key]||"Dosya yüklenmedi; varsayılan çıktı kullanılacak."));
  const input=el("input");input.type="file";input.accept=accept;input.setAttribute("aria-label",name);
- input.addEventListener("change",async()=>{const file=input.files[0];if(!file)return;if(file.size>(key==="profile"?8:10)*1024*1024){alert("Dosya çok büyük.");return}const reader=new FileReader();reader.onload=()=>{uploads[key]={data:String(reader.result).split(",")[1]};setDirty();render()};reader.readAsDataURL(file)});
+ input.addEventListener("change",async()=>{const file=input.files[0];if(!file)return;if(file.size>(key==="profile"?8:10)*1024*1024){alert("Dosya çok büyük.");return}const reader=new FileReader();$("save").disabled=true;$("publish").disabled=true;$("form").inert=true;const done=()=>{$("save").disabled=false;$("publish").disabled=false;$("form").inert=false};reader.onload=()=>{uploads[key]={data:String(reader.result).split(",")[1]};setDirty();render();done()};reader.onerror=()=>{$("status").textContent="Dosya okunamadı. Tekrar seçin.";done()};reader.readAsDataURL(file)});
  const remove=el("button","tiny danger","Kaldır / otomatik çıktıya dön");remove.addEventListener("click",()=>{uploads[key]=null;setDirty();render()});card.append(input,remove);return card
 }
 function render(){
@@ -62,16 +62,36 @@ function render(){
  case "research":form.append(localFields(["researchAreas","projects","methods","researchInterests"]));break;
  case "publications":showKeys(form,state.publications,["articles","conferences"]);break;
  case "software":showKeys(form,state,["software"]);break;
- case "notes":form.append(localFields(["news","literatureNotes"]));break;
+ case "notes":form.append(localFields(["news","notesIntro","notesEmpty","literatureNotes"]));break;
  case "media":form.append(mediaField("profile","image/jpeg,image/png,image/webp","Profil fotoğrafı"),mediaField("cv-en","application/pdf","İngilizce CV (özel PDF)"),mediaField("cv-tr","application/pdf","Türkçe CV (özel PDF)"));break;
  case "settings":showKeys(form,state.site,["baseUrl","accent"]);showKeys(form,state,["scholar"]);break;
  }
 }
 async function setup(){
  try{const response=await fetch("/api/state");if(!response.ok)throw Error("Yerel sunucuya erişilemedi.");const payload=await response.json();state=payload.data;token=payload.token;assets=payload.assets;
- for(const [id,label] of groups){const b=el("button","",label);b.dataset.id=id;b.addEventListener("click",()=>{current=id;render()});$("tabs").append(b)}render();$("status").textContent="Hazır. Kaydettiğinizde yerel site yeniden oluşturulur.";$("save").disabled=false;
+ for(const [id,label] of groups){const b=el("button","",label);b.dataset.id=id;b.addEventListener("click",()=>{current=id;render()});$("tabs").append(b)}render();$("status").textContent="Hazır. Kaydettiğinizde yerel site yeniden oluşturulur.";$("save").disabled=false;$("publish").disabled=false;
  }catch(e){$("status").textContent=e.message;$("status").className="error"}
- $("save").addEventListener("click",async()=>{const b=$("save");b.disabled=true;$("status").textContent="Doğrulanıyor ve site oluşturuluyor…";$("status").className="";try{const r=await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json","X-Editor-Token":token},body:JSON.stringify({data:state,uploads})});const result=await r.json();if(!r.ok)throw Error(result.error);dirty=false;uploads={};assets=result.assets;$("status").textContent="Kaydedildi. Önizlemeyi açıp kontrol edin; GitHub değişmedi.";render()}catch(e){$("status").className="error";$("status").textContent=e.message}finally{b.disabled=false}});
+ $("save").addEventListener("click",async()=>{const b=$("save");b.disabled=true;$("publish").disabled=true;$("form").inert=true;$("status").textContent="Doğrulanıyor ve site oluşturuluyor…";$("status").className="";try{const r=await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json","X-Editor-Token":token},body:JSON.stringify({data:state,uploads})});const result=await r.json();if(!r.ok)throw Error(result.error);dirty=false;uploads={};assets=result.assets;$("status").textContent="Kaydedildi. Önizlemeyi açıp kontrol edin; GitHub değişmedi.";render()}catch(e){$("status").className="error";$("status").textContent=e.message}finally{b.disabled=false;$("form").inert=false;$("publish").disabled=false}});
+ $("publish").addEventListener("click",async()=>{
+  const b=$("publish");b.disabled=true;$("save").disabled=true;$("form").inert=true;
+  $("status").className="";$("status").textContent="Kaydediliyor ve GitHub’a gönderiliyor…";
+  try{
+   // Clicking Publish is the user's explicit publication action. Save any
+   // currently edited values first; keep them on disk even if push fails.
+   if(dirty){
+    const saved=await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json","X-Editor-Token":token},body:JSON.stringify({data:state,uploads})});
+    const receipt=await saved.json();if(!saved.ok)throw Error(receipt.error);
+    dirty=false;uploads={};assets=receipt.assets;render();
+   }
+   const r=await fetch("/api/publish",{method:"POST",headers:{"Content-Type":"application/json","X-Editor-Token":token},body:JSON.stringify({confirm:true})});
+   const result=await r.json();if(!r.ok)throw Error(result.error);
+   // Synchronize editor with any remotely updated Scholar values.
+   const fresh=await fetch("/api/state");
+   if(fresh.ok){const payload=await fresh.json();state=payload.data;token=payload.token;assets=payload.assets;render();}
+   $("status").textContent=result.changed?"GitHub’a gönderildi ("+result.commit+"). GitHub Actions tamamlandığında canlı site güncellenir.":"Gönderilecek yeni içerik yok. GitHub kaydı güncel.";
+  }catch(e){$("status").className="error";$("status").textContent=e.message}
+  finally{b.disabled=false;$("save").disabled=false;$("form").inert=false}
+ });
  window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 }
 setup();

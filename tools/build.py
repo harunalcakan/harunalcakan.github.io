@@ -13,7 +13,12 @@ LABEL = {
     "en": dict(index="Home", about="About", research="Research", publications="Publications", software="Software", contact="Contact", cv="Academic CV", notes="Reading notes", download="Download CV", print="Print / save PDF", methods="Methods & tools", projects="Research projects", thesis="MSc thesis", education="Education", work="Academic experience", teaching="Teaching", skills="Research methods", comp="Computational", exp="Experimental", tools="Software", articles="Peer-reviewed articles", conferences="Conference contributions", dev="In development", released="Released", draft="Concept stage", selected="Selected publications", areas="Research areas", allpub="All publications", detail="Explore research", profile="Academic profiles", research_focus="Current research focus", no_notes="No reading notes have been published yet.", notes_intro="Notes from my scientific reading.", software_intro="Scientific software projects for molecular modeling and simulation workflows. Development status is shown explicitly; no public release is implied.", contact_intro="For research collaboration, academic enquiries and scientific software discussions, please contact me by email.", theme="Switch color theme", menu="Toggle navigation", skip="Skip to content", cvintro="Academic profile generated from the portfolio's maintained records.", site_updated="Site", note="Development status", links="Profiles", doi="DOI", status="Status", last="As of", scholar="Google Scholar snapshot", paper_count="Peer-reviewed articles", conf_count="Conference contributions", editorial="Academic and research profile"),
     "tr": dict(index="Ana sayfa", about="Hakkımda", research="Araştırma", publications="Yayınlar", software="Yazılımlar", contact="İletişim", cv="Akademik CV", notes="Okuma notları", download="CV indir", print="Yazdır / PDF kaydet", methods="Yöntemler ve araçlar", projects="Araştırma projeleri", thesis="Yüksek lisans tezi", education="Eğitim", work="Akademik deneyim", teaching="Öğretim", skills="Araştırma yöntemleri", comp="Hesaplamalı", exp="Deneysel", tools="Yazılımlar", articles="Hakemli makaleler", conferences="Konferans katkıları", dev="Geliştirme aşamasında", released="Yayımlandı", draft="Fikir aşaması", selected="Seçili yayınlar", areas="Araştırma alanları", allpub="Tüm yayınlar", detail="Araştırmaları incele", profile="Akademik profiller", research_focus="Güncel araştırma odağı", no_notes="Henüz okuma notu yayımlanmadı.", notes_intro="Bilimsel literatür okumalarımdan notlar.", software_intro="Moleküler modelleme ve simülasyon iş akışlarına yönelik bilimsel yazılım projeleri. Geliştirme durumları açıkça belirtilmiştir; kamuya açık sürüm yayımlandığı anlamına gelmez.", contact_intro="Araştırma iş birlikleri, akademik konular ve bilimsel yazılım üzerine iletişim için e-posta ile ulaşabilirsiniz.", theme="Renk temasını değiştir", menu="Menüyü aç/kapat", skip="İçeriğe geç", cvintro="Portfolyoda tutulan kayıtlardan oluşturulan akademik özgeçmiş.", site_updated="Site", note="Geliştirme durumu", links="Profiller", doi="DOI", status="Durum", last="Veri tarihi", scholar="Google Scholar verisi", paper_count="Hakemli makale", conf_count="Konferans katkısı", editorial="Akademik ve araştırma profili")
 }
-def esc(x): return html.escape(str(x or ""), quote=True)
+# Keep zero-valued metrics visible rather than treating 0 as an empty field.
+def esc(x): return html.escape(str("" if x is None else x), quote=True)
+for _lang, _extra in {
+    "en": dict(citations="Total citations", recorded="Recorded citations", citation_note="Per-article counts are saved records, not live citation totals.", hardware="Hardware & laboratory infrastructure", ideas="Digital ideas", ideas_intro="Concept-stage ideas for scientific workflows; not released software.", thesis_type="Degree", thesis_lang="Language", thesis_subject="Subject", notes_all="All reading notes", i10="i10-index", as_recorded="Status recorded"),
+    "tr": dict(citations="Toplam atıf", recorded="Kayıtlı atıf", citation_note="Makale bazındaki sayılar kayıtlı verilerdir; canlı atıf toplamları değildir.", hardware="Donanım ve laboratuvar altyapısı", ideas="Dijital fikirler", ideas_intro="Bilimsel iş akışları için fikir aşamasındaki projeler; yayımlanmış yazılımlar değildir.", thesis_type="Derece", thesis_lang="Dil", thesis_subject="Konu", notes_all="Tüm okuma notları", i10="i10-index", as_recorded="Durum kayıt tarihi")
+}.items(): LABEL[_lang].update(_extra)
 def safe_url(x):
     if not isinstance(x,str): return ""
     p=urlsplit(x)
@@ -64,12 +69,45 @@ def timeline(items,role):
 def link_list(d):
     names={"orcid":"ORCID","googleScholar":"Google Scholar","researchgate":"ResearchGate","github":"GitHub","linkedin":"LinkedIn"}
     return '<div class="profile-links">'+''.join(external(d["site"]["links"].get(k),v,"profile-link") for k,v in names.items())+'</div>'
-def pub_item(p,selected=False):
-    title=p["title"]; url=p.get("doi_link") or p.get("link")
-    return '<article class="pub"><h3>'+ (external(url,title) if safe_url(url) else esc(title))+'</h3><p class="muted">'+esc(p.get("apa_citation",p.get("venue","")))+'</p>'+ (f'<p class="pub-link">{external(url,"DOI ↗")}</p>' if safe_url(url) and p.get("doi_link") else "")+'</article>'
-def pub_groups(items):
+def pub_item(p,lang="en",locale=None,meta=False):
+    t=LABEL[lang]; title=p["title"]; url=p.get("doi_link") or p.get("link") or p.get("researchgate_link")
+    badges=[]
+    if meta:
+        if p.get("journal"): badges.append(p["journal"])
+        if p.get("citations") is not None and p.get("citations")!="":
+            badges.append(f'{t["recorded"]}: {p["citations"]}')
+        if p.get("researchArea"):
+            area=next((x for x in (locale or {}).get("researchAreas",[]) if x["id"]==p["researchArea"]),None)
+            if area: badges.append(area["title"])
+    return '<article class="pub"><h3>'+ (external(url,title) if safe_url(url) else esc(title))+'</h3><p class="muted">'+esc(p.get("apa_citation",p.get("venue","")))+'</p>'+ (f'<p class="pub-link">{external(url,"DOI ↗")}</p>' if safe_url(url) and p.get("doi_link") else "")+(f'<div class="pub-badges">{chips(badges)}</div>' if badges else "")+'</article>'
+def pub_groups(items,lang,locale):
     years=sorted({int(x["year"]) for x in items},reverse=True)
-    return ''.join(f'<div class="year-block"><h3 class="year">{year}</h3><div>'+''.join(pub_item(p) for p in items if int(p["year"])==year)+'</div></div>' for year in years)
+    return ''.join(f'<div class="year-block"><h3 class="year">{year}</h3><div>'+''.join(pub_item(p,lang,locale,True) for p in items if int(p["year"])==year)+'</div></div>' for year in years)
+def scholar_note(d,lang,full=False):
+    t=LABEL[lang]; scholar=d.get("scholar",{})
+    if not scholar.get("updatedAt"): return ""
+    values=[]
+    if full:
+        for key,label in (("citations",t["citations"]),("hIndex","h-index"),("i10Index","i10-index")):
+            if scholar.get(key) is not None: values.append(f'{esc(label)}: {esc(scholar[key])}')
+    values.append(f'{t["scholar"]} · {t["last"]}: {esc(scholar["updatedAt"][:10])}')
+    link=external(d["site"]["links"].get("googleScholar"),"Google Scholar ↗")
+    if link: values.append(link)
+    return '<p class="small muted scholar-note">'+' · '.join(values)+'</p>'
+def summary_metrics(d,lang):
+    t=LABEL[lang]; pub=d["publications"]; scholar=d.get("scholar",{})
+    values=[(len(pub["articles"]),t["paper_count"]),(len(pub["conferences"]),t["conf_count"])]
+    if scholar.get("updatedAt"):
+        for key,label in (("citations",t["citations"]),("hIndex","h-index")):
+            if scholar.get(key) is not None:values.append((scholar[key],label))
+    values.append((sum(x["status"]!="draft" for x in d["software"]),t["software"]))
+    return '<div class="summary-strip restored-metrics">'+''.join(f'<div><strong>{esc(value)}</strong><span>{esc(label)}</span></div>' for value,label in values)+'</div>'+scholar_note(d,lang)
+def digital_ideas(d,lang):
+    t=LABEL[lang]
+    cards=''.join(f'<article class="panel"><span class="status draft">{t["draft"]}</span><h3>{esc(x["name"])}</h3><p>{esc(x[lang]["description"])}</p>'+ (chips(x[lang]["features"]) if x[lang].get("features") else "")+external(x.get("link"),"Project ↗" if lang=="en" else "Proje ↗","text-link")+'</article>' for x in d["software"] if x["status"]=="draft")
+    return sec(t["ideas"],f'<p class="muted ideas-intro">{t["ideas_intro"]}</p><div class="idea-grid">{cards}</div>') if cards else ""
+def notes_list(notes,lang):
+    return ''.join(f'<article class="pub"><h3>{esc(n["title"])}</h3><p>{esc(n.get("summary"))}</p><p class="small muted">{esc(n.get("date"))} {external(n.get("link"),"Source ↗" if lang=="en" else "Kaynak ↗")}</p></article>' for n in notes)
 def profile_photo(d,media,prefix):
     for suffix in (".jpg",".png",".webp"):
         p=media/("profile"+suffix)
@@ -84,33 +122,36 @@ def content(d,lang,page,media):
     if page=="index":
         cards=''.join(f'<a class="area-card" href="research.html#{esc(r["id"])}"><h3>{esc(r["title"])}</h3><p>{esc(r["description"])}</p><span class="arrow" aria-hidden="true">↗</span></a>' for r in l["researchAreas"])
         home=f'<section class="hero"><div class="hero-main"><p class="eyebrow">{esc(l["title"])}</p><h1>{esc(s["name"])}</h1><p class="hero-lead">{esc(l["lead"])}</p><p class="bio">{esc(l["bio"])}</p><div class="actions">{download}{a("research.html",t["detail"],"button secondary")}</div></div><aside class="profile-card">{profile_photo(d,media,prefix)}<p class="affiliation">{esc(l["affiliation"])}</p><p class="muted">{esc(l["location"])}</p>{link_list(d)}</aside></section>'
-        metrics=f'<div class="summary-strip"><div><strong>{len(pub["articles"])}</strong><span>{t["paper_count"]}</span></div><div><strong>{len(pub["conferences"])}</strong><span>{t["conf_count"]}</span></div><div><strong>{len([x for x in d["software"] if x["status"]!="draft"])}</strong><span>{t["software"]}</span></div></div>'
+        metrics=summary_metrics(d,lang)
+        recent=l["literatureNotes"][:3]
+        notes_preview=sec(t["notes"],f'<p class="muted">{esc(l.get("notesIntro",t["notes_intro"]))}</p>'+notes_list(recent,lang)+a("notes.html",t["notes_all"]+" →","text-link")) if recent else ""
         news = l.get("news",[]); updates = sec("News" if lang=="en" else "Haberler", "".join(f'<article class="pub"><h3>{esc(n.get("title"))}</h3><p class="muted">{esc(n.get("date"))}</p><p>{esc(n.get("summary"))}</p>{external(n.get("link"),"↗")}</article>' for n in news)) if news else ""
-        return home+metrics+updates+sec(t["research_focus"],f'<p class="focus">{esc(l["focus"])}</p><div class="areas">{cards}</div>')+sec(t["selected"],''.join(pub_item(x,True) for x in sorted(pub["articles"],key=lambda p:int(p["year"]),reverse=True)[:3])+a("publications.html",t["allpub"]+" →","text-link"))+sec(t["contact"],f'<div class="contact-banner" id="contact"><p>{esc(t["contact_intro"])}</p>{a("mailto:"+s["email"],s["email"],"button secondary")}</div>')
+        return home+metrics+updates+notes_preview+sec(t["research_focus"],f'<p class="focus">{esc(l["focus"])}</p><div class="areas">{cards}</div>')+sec(t["selected"],''.join(pub_item(x,lang,l) for x in sorted(pub["articles"],key=lambda p:int(p["year"]),reverse=True)[:3])+a("publications.html",t["allpub"]+" →","text-link"))+sec(t["contact"],f'<div class="contact-banner" id="contact"><p>{esc(t["contact_intro"])}</p>{a("mailto:"+s["email"],s["email"],"button secondary")}</div>')
     if page=="about":
-        thesis=l["thesis"]; return heading(t["about"])+f'<p class="lead about-bio">{esc(l["bio"])}</p><div class="actions">{download}{a("cv.html",t["cv"],"button secondary")}</div>'+sec(t["work"],timeline(l["workExperience"],"role"))+sec(t["education"],timeline(l["education"],"degree"))+sec(t["thesis"],f'<article class="panel"><h3>{esc(thesis["title"])}</h3><p class="muted">{esc(thesis["institution"])} · {esc(thesis["year"])}</p></article>')+sec(t["teaching"],chips([x["course"] for x in l["teaching"]]))
+        thesis=l["thesis"]; details=" · ".join(f'{t[label]}: {esc(thesis[key])}' for key,label in (("type","thesis_type"),("language","thesis_lang"),("subject","thesis_subject")) if thesis.get(key))
+        return heading(t["about"])+f'<p class="lead about-bio">{esc(l["bio"])}</p><div class="actions">{download}{a("cv.html",t["cv"],"button secondary")}</div>'+sec(t["work"],timeline(l["workExperience"],"role"))+sec(t["education"],timeline(l["education"],"degree"))+sec(t["thesis"],f'<article class="panel"><h3>{esc(thesis["title"])}</h3><p class="muted">{esc(thesis["institution"])} · {esc(thesis["year"])}</p><p class="small muted">{details}</p></article>')+sec(t["teaching"],chips([x["course"] for x in l["teaching"]]))
     if page=="research":
         areas=''.join(f'<article class="panel research-area" id="{esc(r["id"])}"><h3>{esc(r["title"])}</h3><p>{esc(r["description"])}</p><div class="topics">'+''.join(f'<div><h4>{esc(x["title"])}</h4><p>{esc(x["description"])}</p></div>' for x in r.get("topics",[]))+'</div></article>' for r in l["researchAreas"])
-        projects=''.join(f'<article class="pub"><p class="eyebrow">{esc(p["code"])} · {esc(p["role"])}</p><h3>{esc(p["title"])}</h3><p class="muted">{esc(p["type"])} · {esc(p["period"])}'+(f' · {esc(p["status"])}' if p.get("status") else "")+'</p></article>' for p in l["projects"])
-        methods='<div class="method-grid">'+''.join(f'<article class="panel"><h3>{t[label]}</h3>{chips(l["methods"].get(key,[]))}</article>' for label,key in [("comp","computational"),("exp","experimental"),("tools","software")])+'</div>'
-        return heading(t["research"],l["focus"])+sec(t["areas"],areas)+sec(t["projects"],projects)+sec(t["methods"],methods)+sec("Research interests" if lang=="en" else "Araştırma ilgileri",chips(l["researchInterests"]))
+        projects=''.join(f'<article class="pub"><p class="eyebrow">{esc(p["code"])} · {esc(p["role"])}</p><h3>{esc(p["title"])}</h3><p class="muted">{esc(p["type"])} · {esc(p["period"])}'+(f' · {esc(p["status"])}'+(f' ({t["as_recorded"]}: {esc(p["statusAsOf"])})' if p.get("statusAsOf") else "") if p.get("status") else "")+'</p></article>' for p in l["projects"])
+        methods='<div class="method-grid">'+''.join(f'<article class="panel"><h3>{t[label]}</h3>{chips(l["methods"].get(key,[]))}</article>' for label,key in [("comp","computational"),("exp","experimental"),("tools","software"),("hardware","hardware")] if l["methods"].get(key))+'</div>'
+        return heading(t["research"],l["focus"])+sec(t["areas"],areas)+sec(t["projects"],projects)+sec(t["methods"],methods)+sec("Research interests" if lang=="en" else "Araştırma ilgileri",chips(l["researchInterests"]))+digital_ideas(d,lang)
     if page=="publications":
-        scholar=d.get("scholar",{}); metric=""
-        if scholar.get("updatedAt"):
-            metric=f'<p class="small muted">{t["scholar"]}: {esc(scholar.get("citations",""))} '+("citations" if lang=="en" else "atıf")+f' · h-index {esc(scholar.get("hIndex",""))} · {t["last"]}: {esc(scholar["updatedAt"][:10])} · {external(s["links"].get("googleScholar"),"Google Scholar")}</p>'
-        return heading(t["publications"])+f'<div class="actions">{a("#articles",t["articles"],"button secondary")}{a("#conferences",t["conferences"],"button secondary")}{external(s["links"].get("googleScholar"),"Google Scholar ↗","button secondary")}</div><section id="articles" class="section"><h2>{t["articles"]} <span class="count">{len(pub["articles"])}</span></h2>{pub_groups(pub["articles"])}</section><section id="conferences" class="section"><h2>{t["conferences"]} <span class="count">{len(pub["conferences"])}</span></h2>{pub_groups(pub["conferences"])}</section>'+metric
+        metric=scholar_note(d,lang,True)
+        citation_note=f'<p class="small muted">{t["citation_note"]}</p>' if any(p.get("citations") is not None for p in pub["articles"]) else ""
+        return heading(t["publications"])+f'<div class="actions">{a("#articles",t["articles"],"button secondary")}{a("#conferences",t["conferences"],"button secondary")}{external(s["links"].get("googleScholar"),"Google Scholar ↗","button secondary")}</div><section id="articles" class="section"><h2>{t["articles"]} <span class="count">{len(pub["articles"])}</span></h2>{citation_note}{pub_groups(pub["articles"],lang,l)}</section><section id="conferences" class="section"><h2>{t["conferences"]} <span class="count">{len(pub["conferences"])}</span></h2>{pub_groups(pub["conferences"],lang,l)}</section>'+metric
     if page=="software":
         items=''.join(f'<article class="software-card"><div class="software-top"><span class="software-mark" aria-hidden="true">{esc(x["name"][:2].upper())}</span><span class="status {esc(x["status"])}">{t[{"development":"dev","released":"released","draft":"draft"}[x["status"]]]}</span></div><h2>{esc(x["name"])}</h2><p class="small muted">{esc(x.get("acronym"))}</p><p>{esc(x[lang]["description"])}</p>{chips(x[lang]["features"])}{external(x.get("link"),("Project ↗" if lang=="en" else "Proje ↗"),"text-link")}</article>' for x in d["software"] if x["status"]!="draft")
-        return heading(t["software"],t["software_intro"])+f'<div class="software-grid">{items}</div>'
+        return heading(t["software"],t["software_intro"])+f'<div class="software-grid">{items}</div>'+digital_ideas(d,lang)
     if page=="contact":
         return heading(t["contact"],t["contact_intro"])+f'<div class="panel contact-card"><h2>{esc(s["name"])}</h2><p>{esc(l["title"])}</p><p class="muted">{esc(l["affiliation"])} · {esc(l["location"])}</p><p class="email">{a("mailto:"+s["email"],s["email"])}</p></div>'+sec(t["profile"],link_list(d))
     if page=="cv":
-        return heading(t["cv"],t["cvintro"])+f'<div class="actions no-print">{download}<button class="button secondary" id="print-cv" type="button">{t["print"]}</button></div><article class="cv-sheet"><h2>{esc(s["name"])}</h2><p>{esc(l["title"])}<br>{esc(l["affiliation"])}<br>{esc(s["email"])}</p>'+sec(t["education"],timeline(l["education"],"degree"))+sec(t["work"],timeline(l["workExperience"],"role"))+sec(t["teaching"],chips([x["course"] for x in l["teaching"]]))+sec(t["thesis"], f'<p>{esc(l["thesis"]["title"])} ({esc(l["thesis"]["year"])})</p>')+sec(t["projects"],''.join(f'<article class="pub"><h3>{esc(x["code"])} · {esc(x["role"])}</h3><p>{esc(x["title"])}</p><p class="muted">{esc(x["period"])}</p></article>' for x in l["projects"]))+sec(t["software"],''.join(f'<article class="pub"><h3>{esc(x["name"])} · {t[{"development":"dev","released":"released"}[x["status"]]]}</h3><p>{esc(x[lang]["description"])}</p></article>' for x in d["software"] if x["status"]!="draft"))+sec(t["articles"],''.join(pub_item(p) for p in pub["articles"]))+sec(t["conferences"],''.join(pub_item(p) for p in pub["conferences"]))+sec(t["methods"],chips(l["methods"]["computational"]+l["methods"]["experimental"]+l["methods"]["software"]))+'</article>'
-    notes=l["literatureNotes"]; return heading(t["notes"],t["notes_intro"])+(''.join(f'<article class="pub"><h2>{esc(n["title"])}</h2><p>{esc(n.get("summary"))}</p><p class="small muted">{esc(n.get("date"))} {external(n.get("link"),"Source ↗")}</p></article>' for n in notes) if notes else f'<p class="muted">{t["no_notes"]}</p>')
+        return heading(t["cv"],t["cvintro"])+f'<div class="actions no-print">{download}<button class="button secondary" id="print-cv" type="button">{t["print"]}</button></div><article class="cv-sheet"><h2>{esc(s["name"])}</h2><p>{esc(l["title"])}<br>{esc(l["affiliation"])}<br>{esc(s["email"])}</p>'+sec(t["education"],timeline(l["education"],"degree"))+sec(t["work"],timeline(l["workExperience"],"role"))+sec(t["teaching"],chips([x["course"] for x in l["teaching"]]))+sec(t["thesis"], f'<p>{esc(l["thesis"]["title"])} ({esc(l["thesis"]["year"])})</p>')+sec(t["projects"],''.join(f'<article class="pub"><h3>{esc(x["code"])} · {esc(x["role"])}</h3><p>{esc(x["title"])}</p><p class="muted">{esc(x["period"])}</p></article>' for x in l["projects"]))+sec(t["software"],''.join(f'<article class="pub"><h3>{esc(x["name"])} · {t[{"development":"dev","released":"released"}[x["status"]]]}</h3><p>{esc(x[lang]["description"])}</p></article>' for x in d["software"] if x["status"]!="draft"))+sec(t["articles"],''.join(pub_item(p,lang,l) for p in pub["articles"]))+sec(t["conferences"],''.join(pub_item(p,lang,l) for p in pub["conferences"]))+sec(t["methods"],chips(l["methods"]["computational"]+l["methods"]["experimental"]+l["methods"]["software"]))+'</article>'
+    notes=l["literatureNotes"]; return heading(t["notes"],l.get("notesIntro",t["notes_intro"]))+(notes_list(notes,lang) if notes else f'<p class="muted">{esc(l.get("notesEmpty",t["no_notes"]))}</p>')
+
 def render(d,lang,page,media):
     l=d["locales"][lang]; t=LABEL[lang]; s=d["site"]; base=s["baseUrl"]; p="../" if lang=="tr" else ""; other="tr" if lang=="en" else "en"; otherurl=("tr/" if lang=="en" else "../")+local(page)
     title=s["name"]+" — "+(l["title"] if page=="index" else t[page]); description=l["bio"] if page=="index" else f'{t[page]} — {s["name"]}. {l["lead"]}.'
-    nav=["index","about","research","publications","software","contact"]+(["notes"] if l["literatureNotes"] else [])
+    nav=["index","about","research","publications","software","notes","contact"]
     nav_links=''.join(f'<a href="{local(x)}"'+(' aria-current="page"' if page==x else '')+f'>{t[x]}</a>' for x in nav)
     absurl=canonical(base,lang,page); og=base.rstrip("/")+"/assets/images/og-card.png"
     schema={"@context":"https://schema.org","@graph":[{"@type":"Person","@id":base.rstrip("/")+"/#person","name":s["name"],"jobTitle":l["title"],"url":base,"affiliation":{"@type":"Organization","name":l["affiliation"]},"sameAs":[v for v in s["links"].values() if safe_url(v)]},{"@type":"WebPage","name":title,"url":absurl,"inLanguage":lang,"about":{"@id":base.rstrip("/")+"/#person"}}]}
@@ -122,7 +163,7 @@ def render(d,lang,page,media):
 <html lang="{lang}" data-accent="{esc(s.get("accent","teal"))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(description)}">{noindex}
 <link rel="canonical" href="{esc(absurl)}"><link rel="alternate" hreflang="en" href="{esc(canonical(base,"en",page))}"><link rel="alternate" hreflang="tr" href="{esc(canonical(base,"tr",page))}"><link rel="alternate" hreflang="x-default" href="{esc(canonical(base,"en",page))}">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(absurl)}"><meta property="og:image" content="{esc(og)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{esc(og)}"><script type="application/ld+json">{schema_json}</script>
-<link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml"><script src="{p}assets/theme.js"></script><link rel="stylesheet" href="{p}assets/style.css"><script src="{p}assets/site.js" defer></script></head>
+<link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml"><script src="{p}assets/theme.js"></script><link rel="stylesheet" href="{p}assets/style.css"><link rel="stylesheet" href="{p}assets/restore.css"><script src="{p}assets/site.js" defer></script></head>
 <body><a class="skip" href="#main">{t["skip"]}</a><header class="topbar"><div class="nav-shell"><a class="brand" href="index.html">{esc(s["name"])}<span class="cursor" aria-hidden="true">_</span></a><nav id="navigation" aria-label="{t["menu"]}">{nav_links}</nav><div class="switches"><a class="lang-switch" hreflang="{other}" lang="{other}" href="{otherurl}" aria-label="{'Türkçe' if lang=='en' else 'English'}"><span class="{'active' if lang=='en' else ''}">EN</span><span class="{'active' if lang=='tr' else ''}">TR</span></a><button class="theme-toggle" type="button" id="theme-toggle" aria-label="{t["theme"]}"><span id="theme-icon" aria-hidden="true">◐</span></button><button class="menu-toggle" id="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="{t["menu"]}">☰</button></div></div></header>
 <main id="main" class="container {'cv-page' if page=='cv' else ''}">{content(d,lang,page,media)}</main>
 <footer><div class="container footer-inner"><span>© {date.today().year} {esc(s["name"])}</span><span>{a("mailto:"+s["email"],s["email"])}</span><span>{a("cv.html",t["cv"])} · {a("contact.html",t["contact"])}</span></div></footer></body></html>'''
@@ -134,7 +175,7 @@ def build(source=ROOT/"content/site.json", media=ROOT/"media", output=ROOT/"publ
         for old,target in (("portfolio","research"),("projects","research"),("tools","software")):
             (folder/local(old)).write_text(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={local(target)}"><link rel="canonical" href="{esc(canonical(d["site"]["baseUrl"],lang,target))}"><title>{esc(LABEL[lang][target])}</title></head><body><a href="{local(target)}">{esc(LABEL[lang][target])}</a></body></html>',encoding="utf-8")
     asset=output/"assets"; asset.mkdir(exist_ok=True); (asset/"images").mkdir(exist_ok=True); (asset/"cv").mkdir(exist_ok=True)
-    for name in ["style.css","site.js","theme.js","favicon.svg"]: shutil.copy2(ROOT/"assets"/name,asset/name)
+    for name in ["style.css","restore.css","site.js","theme.js","favicon.svg"]: shutil.copy2(ROOT/"assets"/name,asset/name)
     shutil.copy2(media/"og-card-original.png",asset/"images/og-card.png")
     for ext in (".jpg",".png",".webp"):
         src=media/("profile"+ext); dest=asset/"images"/src.name

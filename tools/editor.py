@@ -97,11 +97,16 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         origin=self.headers.get("Origin")
         if not self.allowed() or (origin and origin not in [f"http://127.0.0.1:{PORT}",f"http://localhost:{PORT}"]) or not secrets.compare_digest(self.headers.get("X-Editor-Token",""),TOKEN):return self.reply(403,{"error":"Local editor session required"})
-        if self.path!="/api/save":return self.reply(404,{"error":"Not found"})
+        if self.path not in ("/api/save","/api/publish"):return self.reply(404,{"error":"Not found"})
         try:
             size=int(self.headers.get("Content-Length","0"))
             if not 0<size<=MAX_BODY:return self.reply(413,{"error":"File payload too large"})
             payload=json.loads(self.rfile.read(size))
+            if self.path=="/api/publish":
+                if payload.get("confirm") is not True:raise ValueError("Yayınlama onayı gerekli.")
+                from publish import publish
+                with LOCK: result=publish(ROOT)
+                return self.reply(200,result)
             report=save(payload["data"],payload.get("uploads",{}))
             return self.reply(200,{"ok":True,"backup":report,"assets":current_assets()})
         except Exception as e:return self.reply(400,{"error":str(e)})
@@ -110,7 +115,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("--port",type=int,default=8765);parser.add_argument("--open",action="store_true");args=parser.parse_args();PORT=args.port
     if not PUBLIC.exists():build()
     server=ThreadingHTTPServer(("127.0.0.1",PORT),Handler)
-    url=f"http://127.0.0.1:{PORT}/";print(f"Local portfolio editor: {url}\nStop with Ctrl+C. Changes remain local until you commit and push.",flush=True)
+    url=f"http://127.0.0.1:{PORT}/";print(f"Local portfolio editor: {url}\nStop with Ctrl+C. Use the editor's publish button to update GitHub.",flush=True)
     if args.open:webbrowser.open(url)
     try:server.serve_forever()
     except KeyboardInterrupt:pass
