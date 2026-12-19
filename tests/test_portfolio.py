@@ -1,0 +1,73 @@
+import json,re,sys,tempfile,unittest,xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit,unquote
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"tools"))
+from build import build,read_data,render,validate
+class Scan(HTMLParser):
+    def __init__(self):super().__init__();self.links=[];self.ids=[];self.headings=[];self.lang=None;self.bad_img=[];self.title=0
+    def handle_starttag(self,tag,attrs):
+        d=dict(attrs)
+        if tag=="html":self.lang=d.get("lang")
+        if tag=="title":self.title+=1
+        if tag=="h1":self.headings.append(tag)
+        if "id" in d:self.ids.append(d["id"])
+        if tag in ("a","link") and d.get("href"):self.links.append(d["href"])
+        if tag in ("script","img") and d.get("src"):self.links.append(d["src"])
+        if tag=="img" and "alt" not in d:self.bad_img.append(d["src"])
+class PortfolioTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp=tempfile.TemporaryDirectory();cls.output=Path(cls.tmp.name)/"public";build(output=cls.output);cls.data=read_data()
+    @classmethod
+    def tearDownClass(cls):cls.tmp.cleanup()
+    def test_bilingual_and_status(self):
+        for lang in ["en","tr"]:
+            p=self.output/("tr" if lang=="tr" else "")/"software.html";text=p.read_text()
+            self.assertIn("COLLUM",text);self.assertIn("GMXKit",text)
+            self.assertIn("In development" if lang=="en" else "Geliştirme aşamasında",text)
+    def test_all_internal_links(self):
+        for path in self.output.rglob("*.html"):
+            scanner=Scan();scanner.feed(path.read_text());self.assertEqual(len(scanner.ids),len(set(scanner.ids)),str(path))
+            self.assertFalse(scanner.bad_img);self.assertEqual(scanner.title,1)
+            for href in scanner.links:
+                parsed=urlsplit(href)
+                if parsed.scheme or parsed.netloc:continue
+                target=path if not parsed.path else (self.output/parsed.path.lstrip("/") if parsed.path.startswith("/") else path.parent/unquote(parsed.path))
+                if target.is_dir():target=target/"index.html"
+                self.assertTrue(target.exists(),f"{path.name}: {href}")
+                if parsed.fragment and target.suffix==".html":
+                    dest=Scan();dest.feed(target.read_text());self.assertIn(parsed.fragment,dest.ids,f"{path.name}: {href}")
+    def test_accessibility_and_static_content(self):
+        for lang in ["en","tr"]:
+            for page in ["index","about","research","publications","software","contact","cv","notes"]:
+                path=self.output/("tr" if lang=="tr" else "")/(page+".html");html=path.read_text()
+                sc=Scan();sc.feed(html);self.assertEqual(sc.lang,lang);self.assertEqual(len(sc.headings),1);self.assertIn('id="main"',html)
+                self.assertIn('hreflang="en"',html);self.assertIn('hreflang="tr"',html)
+                self.assertNotRegex(html,r'<script[^>]+src="https?://')
+                payload=re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1);json.loads(payload)
+    def test_publication_preservation(self):
+        for lang in ["en","tr"]:
+            html=(self.output/("tr" if lang=="tr" else "")/"publications.html").read_text()
+            import html as ht
+            for item in self.data["publications"]["articles"]+self.data["publications"]["conferences"]:
+                self.assertIn(ht.escape(item["title"],quote=True),html)
+    def test_pdf_and_private_files(self):
+        for lang in ["en","tr"]:
+            p=self.output/"assets/cv"/f"harun-nalcakan-cv-{lang}.pdf"
+            self.assertTrue(p.read_bytes().startswith(b"%PDF"));self.assertGreater(p.stat().st_size,1000)
+        for p in ["tools","content","media",".github","editor.html","site.json",".local-backups"]:
+            self.assertFalse((self.output/p).exists())
+    def test_sitemap_no_empty_notes(self):
+        tree=ET.parse(self.output/"sitemap.xml");urls=[x.text for x in tree.iter() if x.tag.endswith("}loc")]
+        self.assertIn(self.data["site"]["baseUrl"]+"/",urls)
+        for lang in ["en","tr"]:
+            if not self.data["locales"][lang]["literatureNotes"]:self.assertNotIn(self.data["site"]["baseUrl"]+("/tr/" if lang=="tr" else "/")+"notes.html",urls)
+    def test_escape_and_invalid_url(self):
+        import copy
+        s=copy.deepcopy(self.data);s["locales"]["en"]["bio"]='<img src=x onerror=alert(1)>'
+        html=render(s,"en","index",ROOT/"media");self.assertNotIn('<img src=x onerror',html);self.assertIn('&lt;img',html)
+        s["site"]["baseUrl"]="javascript:alert(1)"
+        with self.assertRaises(ValueError):validate(s)
+if __name__=="__main__":unittest.main()

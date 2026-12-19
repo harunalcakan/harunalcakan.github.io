@@ -1,0 +1,7 @@
+public/
+.local-backups/
+.venv/
+__pycache__/
+*.pyc
+portfolio-*/
+.DS_Store

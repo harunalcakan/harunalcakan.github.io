@@ -1,0 +1,544 @@
+{
+  "site": {
+    "baseUrl": "https://harunalcakan.github.io",
+    "name": "Harun Nalçakan",
+    "email": "hnalcakan@ankara.edu.tr",
+    "links": {
+      "orcid": "https://orcid.org/0000-0003-3821-8681",
+      "linkedin": "https://linkedin.com/in/nalcakanharun",
+      "github": "https://github.com/harunalcakan",
+      "researchgate": "https://www.researchgate.net/profile/Harun-Nalcakan",
+      "googleScholar": "https://scholar.google.com/citations?user=z6mdC6kAAAAJ&hl=en&oi=ao"
+    },
+    "accent": "teal"
+  },
+  "locales": {
+    "en": {
+      "affiliation": "Ankara University, Faculty of Science, Chemistry Department",
+      "location": "Ankara, Türkiye",
+      "education": [
+        {
+          "degree": "PhD in Chemistry",
+          "institution": "Ankara University",
+          "year": "2026–Ongoing",
+          "description": ""
+        },
+        {
+          "degree": "MSc in Chemistry",
+          "institution": "Ankara University",
+          "year": "2023–2026",
+          "description": "GPA: 3.93/4.00"
+        },
+        {
+          "degree": "BSc in Chemistry",
+          "institution": "Ankara University",
+          "year": "2016–2021",
+          "description": "GPA: 3.34/4.00"
+        }
+      ],
+      "workExperience": [
+        {
+          "role": "Research Assistant",
+          "institution": "Ankara University, Department of Chemistry",
+          "year": "2023–Present",
+          "description": "Undergraduate laboratory instruction and research in computational chemistry."
+        }
+      ],
+      "teaching": [
+        {
+          "course": "Physical Chemistry Laboratory"
+        },
+        {
+          "course": "Basic Chemistry Laboratory"
+        },
+        {
+          "course": "Quantum Chemistry"
+        }
+      ],
+      "thesis": {
+        "degreeLabel": "MSc Thesis",
+        "title": "Development of 3D-printed electrodes using polylactic acid-based conductive filament and their application in amperometric determination of nitro-polycyclic aromatic hydrocarbons",
+        "year": "2026",
+        "type": "MSc",
+        "language": "Turkish",
+        "subject": "Chemistry",
+        "institution": "Ankara University / Graduate School of Natural and Applied Sciences / Department of Chemistry / Chemistry Program"
+      },
+      "projects": [
+        {
+          "code": "FBG-2025-4390",
+          "type": "Directed project",
+          "role": "Researcher",
+          "title": "Investigation of the Interactions of Sulfonamide Derivatives with Carbonic Anhydrase Enzymes Using Density Functional Theory, Molecular Docking, Molecular Dynamics, and ADMET Methods, and Theoretical and Experimental Evaluation of Their Adsorption Behavior on Selected Nanoparticle Surfaces",
+          "period": "Dec 2025 – Jun 2027",
+          "status": "Ongoing"
+        },
+        {
+          "code": "FBA-2024-3247",
+          "type": "Research Universities Support Program",
+          "role": "Researcher",
+          "title": "Investigation of the Corrosion Resistance of Graphene-Doped Printed Electrodes in Electrochemical Cells Fabricated by Stereolithography/Fused Deposition Modeling and Their Application in the Amperometric Determination of Endocrine-Disrupting Nitro-Polycyclic Aromatic Hydrocarbons",
+          "period": "Apr 2024 – Oct 2026",
+          "status": ""
+        }
+      ],
+      "researchAreas": [
+        {
+          "id": "computational-biomedicine",
+          "title": "Computational Biomedicine & Drug Discovery",
+          "description": "Integrating molecular docking, molecular dynamics (MD) simulations, and AI-boosted in silico ADMET screening to accelerate rational drug design and characterize biomolecular recognition mechanisms.",
+          "topics": [
+            {
+              "title": "Structure- & Ligand-Based Drug Design",
+              "description": "Kinase and enzyme inhibition campaigns focusing on JAK1/JAK2, LIMK1, TRK, KRAS, SGLT1, and dual CA I/II inhibitors."
+            },
+            {
+              "title": "Immuno-Oncology & Dual Inhibitors",
+              "description": "Rational design of bifunctional scaffolds targeting Integrin/PD-L1 pathways."
+            },
+            {
+              "title": "Bio-Optical Probes & Protein Interactions",
+              "description": "Recognition kinetics and binding mechanisms of tailored D-A/D-A-D type NIR AIEgens with serum albumins (HSA/BSA) and applications in photodynamic therapy (PDT)."
+            }
+          ]
+        },
+        {
+          "id": "materials-energy",
+          "title": "Materials, Energy & Surface Modeling",
+          "description": "Quantum mechanical (QM/DFT) modeling and multiscale simulations of surfaces, functional nanomaterials, and optoelectronic interfaces.",
+          "topics": [
+            {
+              "title": "Solar Energy Conversion (DSSC)",
+              "description": "Rational design and photophysical characterization of bis-N,N-dimethylaniline-based D-π-A photosensitizers with divergent linkers for dye-sensitized solar cells."
+            },
+            {
+              "title": "Extraterrestrial Surface Chemistry & ISRU",
+              "description": "Computational surface modeling of lunar ilmenite interfaces for CO₂ capture and in-situ resource utilization."
+            },
+            {
+              "title": "Nanocarriers & Adsorption Dynamics",
+              "description": "Quantum mechanical evaluation of drug delivery systems utilizing single-walled carbon nanotubes (SWCNT) and active pharmaceutical complexes."
+            }
+          ]
+        },
+        {
+          "id": "electrochemistry",
+          "title": "Electrochemistry & Functional Materials",
+          "description": "Experimental research experience in electrochemical interfaces and conductive materials, including laser-induced graphene and additive manufacturing.",
+          "topics": [
+            {
+              "title": "Electrode materials",
+              "description": "MSc research on conductive PLA-based 3D-printed electrodes and amperometric determination of nitro-polycyclic aromatic hydrocarbons."
+            },
+            {
+              "title": "Structure–property relationships",
+              "description": "Investigation of laser-induced graphene on supported polyimide and related characterization approaches."
+            }
+          ]
+        }
+      ],
+      "researchInterests": [
+        "ADME / ADMET Profiling",
+        "Cheminformatics",
+        "DFT",
+        "Materials Characterization",
+        "Molecular Docking",
+        "Molecular Dynamics"
+      ],
+      "literatureNotes": [],
+      "news": [],
+      "methods": {
+        "software": [
+          "AutoDock Vina",
+          "Gaussian",
+          "GROMACS",
+          "Quantum ESPRESSO",
+          "VESTA",
+          "VMD"
+        ],
+        "computational": [
+          "Molecular dynamics (MD)",
+          "Density functional theory (DFT)",
+          "Molecular docking",
+          "Cheminformatics and ADMET profiling",
+          "Model preparation and reproducible simulation workflows"
+        ],
+        "experimental": [
+          "Electrochemistry (cyclic voltammetry, amperometry)",
+          "Conductive polymer and laser-induced graphene electrode preparation",
+          "Materials characterization",
+          "Additive manufacturing"
+        ]
+      },
+      "title": "Research Assistant · PhD Student in Physical Chemistry",
+      "lead": "Computational chemistry, molecular simulation and functional materials",
+      "bio": "I am a research assistant in the Department of Chemistry at Ankara University and a PhD student in physical chemistry. My research connects molecular modeling, atomistic simulation and the study of functional materials, with an experimental background in electrochemistry. I am particularly interested in reproducible computational workflows, protein–ligand interactions and the modeling of molecular and material systems.",
+      "focus": "My current interests include molecular dynamics, quantum chemical modeling, surface chemistry and practical scientific software development."
+    },
+    "tr": {
+      "affiliation": "Ankara Üniversitesi Fen Fakültesi Kimya Bölümü",
+      "location": "Ankara, Türkiye",
+      "education": [
+        {
+          "degree": "Doktora, Kimya",
+          "institution": "Ankara Üniversitesi",
+          "year": "2026–devam",
+          "description": ""
+        },
+        {
+          "degree": "Yüksek Lisans, Kimya",
+          "institution": "Ankara Üniversitesi",
+          "year": "2023–2026",
+          "description": "GNO: 3.93/4.00"
+        },
+        {
+          "degree": "Lisans, Kimya",
+          "institution": "Ankara Üniversitesi",
+          "year": "2016–2021",
+          "description": "GNO: 3.34/4.00"
+        }
+      ],
+      "workExperience": [
+        {
+          "role": "Araştırma Görevlisi",
+          "institution": "Ankara Üniversitesi, Kimya Bölümü",
+          "year": "2023–devam",
+          "description": "Laboratuvar dersleri ve hesaplamalı kimya alanında araştırma."
+        }
+      ],
+      "teaching": [
+        {
+          "course": "Fizikokimya Laboratuvarı"
+        },
+        {
+          "course": "Temel Kimya Laboratuvarı"
+        },
+        {
+          "course": "Kuantum Kimyası"
+        }
+      ],
+      "thesis": {
+        "degreeLabel": "Yüksek Lisans Tezi",
+        "title": "Polilaktik asit tabanlı iletken filament kullanılarak 3b baskılı elektrotların geliştirilmesi ve nitro-polisiklik aromatik hidrokarbonların amperometrik tayininde uygulanması",
+        "year": "2026",
+        "type": "Yüksek Lisans",
+        "language": "Türkçe",
+        "subject": "Kimya",
+        "institution": "Ankara Üniversitesi / Fen Bilimleri Enstitüsü / Kimya Anabilim Dalı / Kimya Bilim Dalı"
+      },
+      "projects": [
+        {
+          "code": "FBG-2025-4390",
+          "type": "Güdümlü",
+          "role": "Araştırmacı",
+          "title": "Sülfonamid Türevlerinin Karbonik Anhidraz Enzimleri ile Etkileşimlerinin Yoğunluk Fonksiyonel Teorisi Moleküler Kenetleme Moleküler Dinamik ve ADMET Yöntemleriyle İncelenmesi ve Bazı Nanopartikül Yüzeylerindeki Adsorpsiyon Davranışlarının Teorik ve Deneysel Olarak Değerlendirilmesi",
+          "period": "Ara 2025 – Haz 2027",
+          "status": "Yürüyen proje"
+        },
+        {
+          "code": "FBA-2024-3247",
+          "type": "Araştırma Üniversiteleri",
+          "role": "Araştırmacı",
+          "title": "Stereolitografi/Eriyik Yığma Modellemesi ile Baskılanmış Elektrokimyasal Hücrelerde Grafen Katkılı Baskı Elektrotların Korozyon Dayanımının İncelenmesi ve Endokrin Bozucu Nitro-Polisiklik Aromatik Hidrokarbonların Amperometrik Tayininde Kullanımı",
+          "period": "Nis 2024 – Eki 2026",
+          "status": ""
+        }
+      ],
+      "researchAreas": [
+        {
+          "id": "computational-biomedicine",
+          "title": "Hesaplamalı Biyokimya ve İlaç Keşfi",
+          "description": "Rasyonel ilaç tasarımını hızlandırmak ve biyomoleküler tanıma mekanizmalarını karakterize etmek için moleküler kenetleme, moleküler dinamik (MD) simülasyonları ve yapay zekâ destekli in silico ADMET taramasını bütünleştiriyorum.",
+          "topics": [
+            {
+              "title": "Yapı ve Ligand Temelli İlaç Tasarımı",
+              "description": "JAK1/JAK2, LIMK1, TRK, KRAS, SGLT1 ve çift CA I/II inhibitörlerine odaklanan kinaz ve enzim inhibisyonu çalışmaları."
+            },
+            {
+              "title": "İmmüno-onkoloji ve Çift İnhibitörler",
+              "description": "Integrin/PD-L1 yollarını hedefleyen bifonksiyonel iskeletlerin rasyonel tasarımı."
+            },
+            {
+              "title": "Biyo-optik Problar ve Protein Etkileşimleri",
+              "description": "Özel tasarlanmış D-A/D-A-D tipindeki NIR AIEgenlerin serum albuminleri (HSA/BSA) ile tanıma kinetiği ve bağlanma mekanizmaları; fotodinamik terapi (PDT) uygulamaları."
+            }
+          ]
+        },
+        {
+          "id": "materials-energy",
+          "title": "Malzeme, Enerji ve Yüzey Modellemesi",
+          "description": "Yüzeylerin, işlevsel nanomalzemelerin ve optoelektronik arayüzlerin kuantum mekaniksel (QM/DFT) modellemesi ve çok ölçekli simülasyonları.",
+          "topics": [
+            {
+              "title": "Güneş Enerjisi Dönüşümü (DSSC)",
+              "description": "Boya duyarlı güneş hücreleri için farklı bağlayıcılara sahip bis-N,N-dimetilanilin temelli D-π-A fotosensitizerlerin rasyonel tasarımı ve fotofiziksel karakterizasyonu."
+            },
+            {
+              "title": "Dünya Dışı Yüzey Kimyası ve ISRU",
+              "description": "CO₂ yakalama ve yerinde kaynak kullanımı (ISRU) için ay ilmenit arayüzlerinin hesaplamalı yüzey modellemesi."
+            },
+            {
+              "title": "Nanotaşıyıcılar ve Adsorpsiyon Dinamiği",
+              "description": "Tek duvarlı karbon nanotüpler (SWCNT) ve aktif farmasötik kompleksler kullanan ilaç salım sistemlerinin kuantum mekaniksel değerlendirilmesi."
+            }
+          ]
+        },
+        {
+          "id": "electrochemistry",
+          "title": "Elektrokimya ve İşlevsel Malzemeler",
+          "description": "Lazerle indüklenen grafen ve eklemeli imalat dahil olmak üzere elektrokimyasal arayüzler ve iletken malzemeler üzerine deneysel araştırma deneyimi.",
+          "topics": [
+            {
+              "title": "Elektrot malzemeleri",
+              "description": "İletken PLA tabanlı 3B baskılı elektrotlar ve nitro-polisiklik aromatik hidrokarbonların amperometrik tayini üzerine yüksek lisans çalışması."
+            },
+            {
+              "title": "Yapı–özellik ilişkileri",
+              "description": "Destekli poliimid üzerinde lazerle indüklenen grafen ve ilgili karakterizasyon yaklaşımlarının incelenmesi."
+            }
+          ]
+        }
+      ],
+      "researchInterests": [
+        "ADME / ADMET Profilleme",
+        "DFT",
+        "Kemoinformatik",
+        "Malzeme Karakterizasyonu",
+        "Moleküler Dinamik",
+        "Moleküler Kenetleme"
+      ],
+      "literatureNotes": [],
+      "news": [],
+      "methods": {
+        "software": [
+          "AutoDock Vina",
+          "Gaussian",
+          "GROMACS",
+          "Quantum ESPRESSO",
+          "VESTA",
+          "VMD"
+        ],
+        "computational": [
+          "Moleküler dinamik (MD)",
+          "Yoğunluk fonksiyoneli teorisi (DFT)",
+          "Moleküler kenetleme",
+          "Kemoinformatik ve ADMET profilleme",
+          "Model hazırlama ve tekrarlanabilir simülasyon iş akışları"
+        ],
+        "experimental": [
+          "Elektrokimya (döngüsel voltametri, amperometri)",
+          "İletken polimer ve lazerle indüklenen grafen elektrot hazırlama",
+          "Malzeme karakterizasyonu",
+          "Eklemeli imalat"
+        ]
+      },
+      "title": "Araştırma Görevlisi · Fizikokimya Doktora Öğrencisi",
+      "lead": "Hesaplamalı kimya, moleküler simülasyon ve işlevsel malzemeler",
+      "bio": "Ankara Üniversitesi Kimya Bölümünde araştırma görevlisi ve fizikokimya doktora öğrencisiyim. Araştırmalarım moleküler modelleme, atomistik simülasyon ve işlevsel malzemeler üzerine yoğunlaşırken elektrokimya alanındaki deneysel geçmişimden de yararlanıyorum. Tekrarlanabilir hesaplamalı iş akışları, protein–ligand etkileşimleri ve moleküler ve malzeme sistemlerinin modellenmesi başlıca ilgi alanlarım.",
+      "focus": "Güncel araştırma ilgilerim moleküler dinamik, kuantum kimyasal modelleme, yüzey kimyası ve bilimsel yazılım geliştirmeyi kapsıyor."
+    }
+  },
+  "publications": {
+    "articles": [
+      {
+        "title": "Targeting LIMK1 in Alzheimer's Disease: A Multifaceted Computational Investigation Involving ADMET, Virtual Screening, Molecular Docking, and Molecular Dynamics",
+        "researchArea": "computational-biomedicine",
+        "journal": "Journal of the Turkish Chemical Society Section A: Chemistry",
+        "year": 2024,
+        "apa_citation": "Eşkin, D., Nalçakan, H., Kurtay, G., Akkan, Y., Türk, M., & Uras, B. (2024). Targeting LIMK1 in Alzheimer's Disease: A Multifaceted Computational Investigation Involving ADMET, Virtual Screening, Molecular Docking, and Molecular Dynamics. Journal of the Turkish Chemical Society Section A: Chemistry, 11(4), 1425–1440.",
+        "doi_link": "https://doi.org/10.18596/jotcsa.1465547"
+      },
+      {
+        "title": "An In Silico Pharmacokinetic Investigation of Organic Luminogens: Understanding the NIR AIEgens and Their Interactions with Serum Albumins",
+        "researchArea": "computational-biomedicine",
+        "journal": "Journal of Faculty of Pharmacy of Ankara University",
+        "year": 2024,
+        "apa_citation": "Nalçakan, H., Kurtay, G., Özdil, D. T., & Yılmaz, Z. (2024). An In Silico Pharmacokinetic Investigation of Organic Luminogens: Understanding the NIR AIEgens and Their Interactions with Serum Albumins. Journal of Faculty of Pharmacy of Ankara University, 48(1), 56–74.",
+        "doi_link": "https://doi.org/10.33483/jfpau.1335047"
+      },
+      {
+        "title": "Bridging Molecular Docking to Molecular Dynamics to Enlighten Recognition Processes of Tailored D-A/D-A-D Types' AIEgens with HSA/BSA",
+        "researchArea": "computational-biomedicine",
+        "journal": "Journal of Advanced Research in Natural and Applied Sciences",
+        "year": 2023,
+        "apa_citation": "Nalçakan, H., & Kurtay, G. (2023). Bridging Molecular Docking to Molecular Dynamics to Enlighten Recognition Processes of Tailored D-A/D-A-D Types' AIEgens with HSA/BSA. Journal of Advanced Research in Natural and Applied Sciences, 9(3).",
+        "doi_link": "https://doi.org/10.28979/jarnas.1186322"
+      },
+      {
+        "title": "Computational insights into bis-N,N-dimethylaniline based D-π-A photosensitizers bearing divergent-type of π-linkers for DSSCs",
+        "researchArea": "materials-energy",
+        "journal": "Journal of Molecular Graphics and Modelling",
+        "year": 2023,
+        "apa_citation": "Nalçakan, H., Kurtay, G., Sarıkavak, K., & Sevin, F. (2023). Computational insights into bis-N,N-dimethylaniline based D-π-A photosensitizers bearing divergent-type of π-linkers for DSSCs. Journal of Molecular Graphics and Modelling, 120, 108485.",
+        "doi_link": "https://doi.org/10.1016/j.jmgm.2023.108485"
+      }
+    ],
+    "conferences": [
+      {
+        "year": 2026,
+        "title": "Computational Surface Modeling of Lunar Ilmenite for CO₂ Capture toward In-Situ Resource Utilization",
+        "researchArea": "materials-energy",
+        "venue": "Poster presentation — 20th International Nanoscience and Nanotechnology Conference (NanoTR-20) (August 26–29, 2026, Izmir Institute of Technology, Gülbahçe–İYTE Campus, Urla, İzmir, Türkiye)"
+      },
+      {
+        "year": 2026,
+        "title": "Quantum Mechanical Assessment of Adsorption Dynamics in Lisinopril-Single Walled Carbon Nanotube Complexes as Drug Delivery System",
+        "researchArea": "materials-energy",
+        "venue": "Poster presentation — 20th International Nanoscience and Nanotechnology Conference (NanoTR-20) (August 26–29, 2026, Izmir Institute of Technology, Gülbahçe–İYTE Campus, Urla, İzmir, Türkiye)"
+      },
+      {
+        "year": 2025,
+        "title": "Integrative In Silico Evaluation of Sulfonamide Derivatives as Dual Carbonic Anhydrase I and II Inhibitors via Molecular Docking and ADME/T Profiling",
+        "researchArea": "computational-biomedicine",
+        "venue": "Oral presentation — 2nd International Conference on Modern Problems of Theoretical & Experimental Chemistry (December 18–19, 2025, Baku State University, Baku, Azerbaijan)"
+      },
+      {
+        "year": 2025,
+        "title": "Rational Design and In Silico Profiling of Novel Bifunctional Scaffolds for Dual Integrin/PD-L1 Inhibition",
+        "researchArea": "computational-biomedicine",
+        "venue": "Oral presentation — 2nd International Conference on Modern Problems of Theoretical & Experimental Chemistry (December 18–19, 2025, Baku State University, Baku, Azerbaijan)"
+      },
+      {
+        "year": 2023,
+        "title": "Crafting Excellence in LIM Kinase 1 Inhibition: Pharmacophore-Based Virtual Screening and AI-Boosted ADMET Insight",
+        "researchArea": "computational-biomedicine",
+        "venue": "9th International BAU Drug Design Congress (November 2023)"
+      },
+      {
+        "year": 2023,
+        "title": "Guiding TRK Inhibition Strategies: Revelations from Pharmacophore-Based Virtual Screening and AI-Facilitated In Silico ADMET Profiling",
+        "researchArea": "computational-biomedicine",
+        "venue": "9th International BAU Drug Design Congress (November 2023)"
+      },
+      {
+        "year": 2023,
+        "title": "Assessment of KRAS Inhibitors through Pharmacophore-Based Virtual Screening and AI-Enhanced ADMET Profiling via the Pharmit Server",
+        "researchArea": "computational-biomedicine",
+        "venue": "9th International BAU Drug Design Congress (November 2023)"
+      },
+      {
+        "year": 2023,
+        "title": "Computational Evaluation of potent SGLT1 Inhibitors: Sotagliflozin Derivatives Explored with AI-Guided ADMET Assessment",
+        "researchArea": "computational-biomedicine",
+        "venue": "9th International BAU Drug Design Congress (November 2023)"
+      },
+      {
+        "year": 2023,
+        "title": "Alzheimer's Alchemy: Unveiling the Dual-Inhibitory Potential of Tacrine-Donepezil Hybrids",
+        "researchArea": "computational-biomedicine",
+        "venue": "6th International Eurasian Conference on Biological and Chemical Sciences (October 2023)"
+      },
+      {
+        "year": 2023,
+        "title": "Computational Modeling of Novel Filgotinib Derivatives as Potent Janus Kinase (JAK1/JAK2) Inhibitors",
+        "researchArea": "computational-biomedicine",
+        "venue": "11. International Drug Chemistry Conference (March 2023)"
+      },
+      {
+        "year": 2023,
+        "title": "Molecular Docking and in-silico ADMET Studies of Newly Designed Pyrrolo[2,3-d]pyrimidine Derivatives to Inhibit Janus Kinases",
+        "researchArea": "computational-biomedicine",
+        "venue": "11. International Drug Chemistry Conference (March 2023)"
+      },
+      {
+        "year": 2022,
+        "title": "Molecular Docking, in silico ADMET Analyses and Computational Approach of Novel Fedratinib Derivatives as Potent JAK2 Inhibitors",
+        "researchArea": "computational-biomedicine",
+        "venue": "8th International BAU Drug Design Congress (December 2022)"
+      },
+      {
+        "year": 2022,
+        "title": "Computational Modelling of Abrocitinib Derivatives/Metabolites and Unveiling their Janus Kinase (JAK) Inhibitory Activities",
+        "researchArea": "computational-biomedicine",
+        "venue": "5th International Eurasian Conference on Biological and Chemical Sciences (November 2022)"
+      },
+      {
+        "year": 2022,
+        "title": "Boyaya Duyarlı Güneş Hücrelerine Yönelik Yeni D-π-A Tipi Organik Boyarmaddelerin Teorik Olarak Modellenmesi ve İncelenmesi",
+        "researchArea": "materials-energy",
+        "venue": "34. Ulusal Kimya Kongresi (Eylül 2022)"
+      },
+      {
+        "year": 2022,
+        "title": "Molecular Docking Approach to Enlighten Photodynamic Therapy Applicability of the Tailored D-A or D-A-D Types' AIEgens",
+        "researchArea": "computational-biomedicine",
+        "venue": "2. Computer-Aided Drug Design Symposium and Workshop (Mayıs 2022)"
+      },
+      {
+        "year": 2021,
+        "title": "Molecular Design and Theoretical Investigation of bis-N,N-dimethylaniline-based Novel D-π-a Photosensitizers",
+        "researchArea": "materials-energy",
+        "venue": "5th International Organic Chemistry Congress (October 2021)"
+      }
+    ]
+  },
+  "software": [
+    {
+      "name": "COLLUM",
+      "status": "development",
+      "acronym": "Carbon-Oriented Lattice Library for User-Driven Modeling",
+      "en": {
+        "description": "A scientific modeling environment being developed to construct and modify graphene and related carbon lattices, prepare structures, and export models for computational studies.",
+        "features": [
+          "Carbon lattice modeling",
+          "Defect and dopant editing",
+          "Structure export"
+        ]
+      },
+      "tr": {
+        "description": "Grafen ve ilgili karbon örgülerini oluşturmak ve düzenlemek, model hazırlamak ve hesaplamalı çalışmalar için yapı dışa aktarmak üzere geliştirilmekte olan bilimsel modelleme ortamı.",
+        "features": [
+          "Karbon örgü modelleme",
+          "Kusur ve katkılama düzenleme",
+          "Yapı dışa aktarma"
+        ]
+      },
+      "link": ""
+    },
+    {
+      "name": "GMXKit",
+      "status": "development",
+      "acronym": "",
+      "en": {
+        "description": "A GROMACS-oriented research workflow tool under development for preparing protein–ligand systems, managing molecular dynamics stages, and organizing analysis and quality-control outputs.",
+        "features": [
+          "Protein–ligand preparation",
+          "MD workflow management",
+          "Analysis and quality control"
+        ]
+      },
+      "tr": {
+        "description": "Protein–ligand sistemlerinin hazırlanması, moleküler dinamik aşamalarının yönetimi ve analiz ile kalite kontrol çıktılarının düzenlenmesi için geliştirilmekte olan GROMACS odaklı bir araştırma iş akışı aracı.",
+        "features": [
+          "Protein–ligand hazırlama",
+          "MD iş akışı yönetimi",
+          "Analiz ve kalite kontrol"
+        ]
+      },
+      "link": ""
+    }
+  ],
+  "scholar": {
+    "source": "google_scholar",
+    "scholarId": "z6mdC6kAAAAJ",
+    "updatedAt": "2026-08-31T12:18:40Z",
+    "articles": 4,
+    "citations": 14,
+    "hIndex": 2,
+    "i10Index": 1
+  },
+  "draftSoftware": [
+    {
+      "name": "ADViSOR",
+      "status": "draft"
+    },
+    {
+      "name": "SnapChem",
+      "status": "draft"
+    },
+    {
+      "name": "Chemify",
+      "status": "draft"
+    }
+  ]
+}

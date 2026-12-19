@@ -1,0 +1,67 @@
+name: Validate and publish portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      refresh_scholar:
+        description: "Try updating the Google Scholar snapshot before publishing"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 6 * * 1"
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Best-effort Scholar refresh
+        if: github.event_name == 'schedule' || inputs.refresh_scholar == true
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          pip install -r requirements-scholar.txt
+          timeout 150 python tools/update_scholar.py
+      - name: Validate and build
+        run: |
+          python tools/build.py
+          python -m unittest discover -s tests -v
+      - name: Save refreshed snapshot
+        run: |
+          if ! git diff --quiet -- content/site.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content/site.json
+            git commit -m "Refresh dated Scholar snapshot"
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy static site
+        id: deployment
+        uses: actions/deploy-pages@v4
