@@ -98,6 +98,24 @@ class PortfolioTests(unittest.TestCase):
             loc["homeContactIntro"]=""
             self.assertIn('class="contact-banner" id="contact"><a ',render(d,lang,"index",ROOT/"media"))
             self.assertIn(loc["contactIntro"],render(d,lang,"contact",ROOT/"media"))
+    def test_visual_buttons_are_independent(self):
+        import copy
+        d=copy.deepcopy(self.data)
+        for lang in ("en","tr"):
+            d["locales"][lang]["buttonOverrides"]={}
+        d["locales"]["en"]["buttonOverrides"]={"about:download":{"hidden":True},"about:cv":{"label":"My academic CV","url":"https://example.com/cv"}}
+        validate(d)
+        out=render(d,"en","about",ROOT/"media")
+        self.assertNotIn('data-visual-button="about:download"',out)
+        self.assertIn('data-visual-button="about:cv" href="https://example.com/cv"',out)
+        self.assertIn("My academic CV",out)
+        self.assertIn('data-visual-button="index:download"',render(d,"en","index",ROOT/"media"))
+        self.assertIn('data-visual-button="about:download"',render(d,"tr","about",ROOT/"media"))
+        d["locales"]["en"]["buttonOverrides"]["about:download"]["hidden"]=False
+        self.assertIn('data-visual-button="about:download"',render(d,"en","about",ROOT/"media"))
+        self.assertIn('id="print-cv"',render(d,"en","cv",ROOT/"media"))
+        d["locales"]["en"]["buttonOverrides"]["about:cv"]["url"]="javascript:alert(1)"
+        with self.assertRaises(ValueError):validate(d)
     def test_all_internal_links(self):
         for path in self.output.rglob("*.html"):
             scanner=Scan();scanner.feed(path.read_text());self.assertEqual(len(scanner.ids),len(set(scanner.ids)),str(path))

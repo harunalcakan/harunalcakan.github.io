@@ -91,3 +91,6 @@
     main:not(.cv-page) .timeline article::before {left:-24px}
   }
 }
+
+/* Hide empty button groups after visual editing. */
+@media screen {.actions:empty,.email:empty{display:none}}

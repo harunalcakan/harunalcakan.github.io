@@ -173,7 +173,12 @@
       "aboutBio": "",
       "homeContactIntro": "Contact me by email.",
       "contactIntro": "For research collaboration, academic enquiries and scientific software discussions, please contact me by email.",
-      "hiddenSections": []
+      "hiddenSections": [],
+      "buttonOverrides": {
+        "about:cv": {
+          "hidden": true
+        }
+      }
     },
     "tr": {
       "affiliation": "Ankara Üniversitesi Fen Fakültesi Kimya Bölümü",
@@ -333,7 +338,12 @@
       "aboutBio": "",
       "homeContactIntro": "İletişim için:",
       "contactIntro": "Araştırma iş birlikleri, akademik konular ve bilimsel yazılım üzerine iletişim için e-posta ile ulaşabilirsiniz.",
-      "hiddenSections": []
+      "hiddenSections": [],
+      "buttonOverrides": {
+        "about:cv": {
+          "hidden": true
+        }
+      }
     }
   },
   "publications": {

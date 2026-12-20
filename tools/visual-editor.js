@@ -9,6 +9,7 @@ const norm=s=>String(s??"").replace(/\s+/g," ").trim();
 const eq=(a,b)=>norm(a)!==""&&norm(a)===norm(b);
 const labels={name:"Ad",title:"Başlık",bio:"Ana sayfa biyografisi",aboutBio:"Hakkımda metni",lead:"Kısa araştırma özeti",focus:"Araştırma odağı",affiliation:"Kurum",location:"Konum",degree:"Derece",role:"Görev",institution:"Kurum",year:"Yıl",description:"Açıklama",acronym:"Açılım",summary:"Özet",date:"Tarih",link:"Bağlantı",doi_link:"DOI",apa_citation:"Kaynakça",venue:"Konferans bilgisi",status:"Durum",features:"Özellikler",email:"E-posta",course:"Ders"};
 const sectionNames={"index:research_focus":"Güncel araştırma odağı","index:notes":"Okuma notları","index:news":"Haberler","index:selected":"Seçili yayınlar","index:contact":"İletişim","about:work":"Akademik deneyim","about:education":"Eğitim","about:thesis":"Tez","about:teaching":"Öğretim","research:areas":"Araştırma alanları","research:projects":"Araştırma projeleri","research:methods":"Yöntemler ve araçlar","research:interests":"Araştırma ilgileri","contact:profile":"Akademik profiller"};
+const buttonNames={"index:download":"Ana sayfa — CV indir","index:research":"Ana sayfa — Araştırmaları incele","index:notes":"Ana sayfa — Tüm okuma notları","index:allpub":"Ana sayfa — Tüm yayınlar","index:email":"Ana sayfa — E-posta","about:download":"Hakkımda — CV indir","about:cv":"Hakkımda — Akademik CV","publications:articles":"Yayınlar — Makaleler","publications:conferences":"Yayınlar — Konferanslar","publications:scholar":"Yayınlar — Google Scholar","contact:email":"İletişim — E-posta","cv:download":"Akademik CV — İndir","cv:print":"Akademik CV — Yazdır"};
 let active=true,busy=false,lastTarget=null;
 const host=el("div");host.id="local-visual-editor";document.body.append(host);
 const shadow=host.attachShadow({mode:"open"});
@@ -24,7 +25,7 @@ const button=(txt,fn,cls="")=>{const b=el("button",txt);b.type="button";b.classN
 const link=el("a","Panel");link.href="/";link.target="_blank";link.rel="noopener";
 const mode=button("Düzenleme: Açık",()=>{active=!active;mode.textContent="Düzenleme: "+(active?"Açık":"Kapalı");clearHighlight();});
 const publishButton=button("Yayımla",publish,"primary");
-bar.append(mode,button("Gizli bölümler",restoreMenu),link,publishButton,status);
+bar.append(mode,button("Gizli öğeler",restoreMenu),link,publishButton,status);
 status.textContent=sessionStorage.getItem("visual-editor-message")||"Bir metne veya bölüme tıkla / sağ tıkla.";sessionStorage.removeItem("visual-editor-message");
 const tip=el("style");document.head.append(tip);
 function clearHighlight(){if(lastTarget)lastTarget.style.outline="";lastTarget=null;}
@@ -86,9 +87,28 @@ function textTarget(d,e){
  if(page==="notes"&&e.matches(".page-head .lead")&&eq(read(d,[...lp,"notesIntro"]),e.textContent))return [...lp,"notesIntro"];
  return null;
 }
+function buttonForm(snap,e,key){
+ const oldLabel=norm(e.textContent),oldUrl=e.getAttribute("href");
+ open("Butonu düzenle");
+ dialog.append(el("p",buttonNames[key]||key));
+ const label=addField(dialog,"Buton metni",oldLabel);
+ const url=oldUrl!==null?addField(dialog,"Bağlantı adresi",oldUrl):null;
+ if(url)dialog.append(el("p","Boş bırakırsan varsayılan bağlantı geri gelir. Web adresi (https://...), mevcut site sayfası veya mailto adresi kullanabilirsin."));
+ dialog.append(el("p","Metin ve adres yalnızca bu sayfanın açık olan dilindeki butonu değiştirir. CV dosyası ve diğer sayfalardaki butonlar korunur."));
+ const row=el("label"),both=el("input");both.type="checkbox";both.checked=true;row.append(both,document.createTextNode("Gizlemeyi her iki dilde uygula"));dialog.append(row);
+ actions(button("Kaydet",()=>change(snap,data=>{
+  const r=data.locales[lang].buttonOverrides[key]??={};
+  const text=label().trim();if(!text)delete r.label;else if(text!==oldLabel)r.label=text;
+  if(url){const value=url().trim();if(!value)delete r.url;else if(value!==oldUrl)r.url=value;}
+ }),"primary"),button("Butonu gizle",()=>change(snap,data=>{
+  for(const language of both.checked?["en","tr"]:[lang]){const r=data.locales[language].buttonOverrides[key]??={};r.hidden=true;}
+ }),"danger"),button("Varsayılana dön",()=>change(snap,data=>{delete data.locales[lang].buttonOverrides[key];})));
+}
 async function edit(e){
  clearHighlight();try{
  const snap=await state(),d=snap.data,sec=e.closest("[data-visual-section]")?.dataset.visualSection;
+ const clicked=e.closest("[data-visual-button]");
+ if(clicked&&Object.hasOwn(buttonNames,clicked.dataset.visualButton)){buttonForm(snap,clicked,clicked.dataset.visualButton);return;}
  const field=textTarget(d,e),rec=field?null:recordTarget(d,e);
  open("Sayfada düzenle");
  const buttons=[];
@@ -149,13 +169,23 @@ async function edit(e){
  }catch(err){status.textContent=err.message;}
 }
 async function restoreMenu(){
- try{const snap=await state();open("Gizli bölümler");const keys=new Set([...snap.data.locales.en.hiddenSections,...snap.data.locales.tr.hiddenSections]);if(!keys.size)dialog.append(el("p","Gizlenmiş bölüm yok."));
+ try{const snap=await state();open("Gizli bölümler ve butonlar");const keys=new Set([...snap.data.locales.en.hiddenSections,...snap.data.locales.tr.hiddenSections]);
+ const hiddenButtons=new Set();
+ for(const language of ["en","tr"])for(const [key,r] of Object.entries(snap.data.locales[language].buttonOverrides||{}))if(r.hidden)hiddenButtons.add(key);
+ if(!keys.size&&!hiddenButtons.size)dialog.append(el("p","Gizlenmiş öğe yok."));
+ for(const key of hiddenButtons){
+  const row=el("div");row.className="hidden-row";
+  const languages=["en","tr"].filter(l=>snap.data.locales[l].buttonOverrides[key]?.hidden).map(l=>l.toUpperCase()).join(", ");
+  row.append(el("span",(buttonNames[key]||key)+" ("+languages+")"),button("Geri göster",()=>change(snap,data=>{
+   for(const language of ["en","tr"]){const r=data.locales[language].buttonOverrides[key];if(r)delete r.hidden;}
+  })));dialog.append(row);
+ }
  for(const key of keys){const row=el("div");row.className="hidden-row";row.append(el("span",sectionNames[key]||key),button("Geri göster",()=>change(snap,data=>{for(const l of ["en","tr"])data.locales[l].hiddenSections=data.locales[l].hiddenSections.filter(x=>x!==key);})));dialog.append(row);}
  if(page==="about"&&!snap.data.locales[lang].aboutBio){const get=addField(dialog,"aboutBio","");dialog.append(button("Hakkımda metni ekle",()=>change(snap,d=>{d.locales[lang].aboutBio=get();}),"primary"));}
  actions();}catch(e){status.textContent=e.message;}
 }
-function target(e){return e.target.closest("h1,h2,h3,h4,p,li,.date,article,.contact-card,.contact-banner,.profile-links,[data-visual-section]");}
-function activate(e){if(!active||dialog.open||!main.contains(e.target))return;const t=target(e);if(!t)return;if(e.type==="click"&&e.target.closest("button,a:not(.area-card):not(article a)")&&!e.target.closest(".contact-banner,.contact-card,[data-visual-section='contact:profile']"))return;e.preventDefault();e.stopPropagation();edit(t);}
+function target(e){return e.target.closest("[data-visual-button],h1,h2,h3,h4,p,li,.date,article,.contact-card,.contact-banner,.profile-links,[data-visual-section]");}
+function activate(e){if(!active||dialog.open||!main.contains(e.target))return;const t=target(e);if(!t)return;if(e.type==="click"&&!e.target.closest("[data-visual-button]")&&e.target.closest("button,a:not(.area-card):not(article a)")&&!e.target.closest(".contact-banner,.contact-card,[data-visual-section='contact:profile']"))return;e.preventDefault();e.stopPropagation();edit(t);}
 main.addEventListener("click",activate,true);main.addEventListener("contextmenu",activate,true);
 main.addEventListener("mouseover",e=>{if(active){const t=target(e);if(t)highlight(t);}});
 main.addEventListener("mouseleave",clearHighlight);
