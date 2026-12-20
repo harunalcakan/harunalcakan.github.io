@@ -165,9 +165,9 @@
         "hardware": []
       },
       "title": "Research Assistant · PhD Student in Physical Chemistry",
-      "lead": "Computational chemistry, molecular simulation and functional materials",
-      "bio": "I am a research assistant in the Department of Chemistry at Ankara University and a PhD student in physical chemistry. My research connects molecular modeling, atomistic simulation and the study of functional materials, with an experimental background in electrochemistry. I am particularly interested in reproducible computational workflows, protein–ligand interactions and the modeling of molecular and material systems.",
-      "focus": "My current interests include molecular dynamics, quantum chemical modeling, surface chemistry and practical scientific software development.",
+      "lead": "Physical Chemistry, Quantum Chemistry, Computational Chemistry, ",
+      "bio": "I am a Research Assistant in the Department of Chemistry at Ankara University and a PhD student in Physical Chemistry. My current research focuses on computational chemistry, with particular emphasis on molecular modeling, atomistic and molecular simulations, density functional theory (DFT) calculations, and molecular docking.\n\nIn addition, I have an experimental background in laser-induced graphene (LIG) synthesis and electrochemical sensor design from my thesis work.",
+      "focus": "",
       "notesIntro": "",
       "notesEmpty": "To be updated."
     },
@@ -321,9 +321,9 @@
         "hardware": []
       },
       "title": "Araştırma Görevlisi · Fizikokimya Doktora Öğrencisi",
-      "lead": "Hesaplamalı kimya, moleküler simülasyon ve işlevsel malzemeler",
-      "bio": "Ankara Üniversitesi Kimya Bölümünde araştırma görevlisi ve fizikokimya doktora öğrencisiyim. Araştırmalarım moleküler modelleme, atomistik simülasyon ve işlevsel malzemeler üzerine yoğunlaşırken elektrokimya alanındaki deneysel geçmişimden de yararlanıyorum. Tekrarlanabilir hesaplamalı iş akışları, protein–ligand etkileşimleri ve moleküler ve malzeme sistemlerinin modellenmesi başlıca ilgi alanlarım.",
-      "focus": "Güncel araştırma ilgilerim moleküler dinamik, kuantum kimyasal modelleme, yüzey kimyası ve bilimsel yazılım geliştirmeyi kapsıyor.",
+      "lead": "Fizikokimya, Kuantum Kimyası, Hesaplamalı Kimya",
+      "bio": "Ankara Üniversitesi Kimya Bölümü'nde Araştırma Görevlisi ve Fizikokimya alanında doktora öğrencisiyim. Mevcut çalışmalarımı hesaplamalı kimya üzerine yoğunlaştırıyor; özellikle moleküler modelleme, atomistik ve moleküler simülasyonlar, yoğunluk fonksiyonel teorisi (DFT) hesaplamaları ve moleküler kenetlenme (docking) konularında araştırmalar yürütüyorum.\n\nBuna ek olarak, tez çalışmalarımdan gelen lazer indüklenmiş grafen (LIG) sentezi ve elektrokimyasal sensör tasarımı konularında deneysel bir altyapıya sahibim.",
+      "focus": "",
       "notesIntro": "",
       "notesEmpty": "To be updated"
     }
