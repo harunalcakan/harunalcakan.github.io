@@ -500,20 +500,12 @@
       "status": "development",
       "acronym": "Carbon-Oriented Lattice Library for User-Driven Modeling",
       "en": {
-        "description": "A scientific modeling environment being developed to construct and modify graphene and related carbon lattices, prepare structures, and export models for computational studies.",
-        "features": [
-          "Carbon lattice modeling",
-          "Defect and dopant editing",
-          "Structure export"
-        ]
+        "description": "",
+        "features": []
       },
       "tr": {
-        "description": "Grafen ve ilgili karbon örgülerini oluşturmak ve düzenlemek, model hazırlamak ve hesaplamalı çalışmalar için yapı dışa aktarmak üzere geliştirilmekte olan bilimsel modelleme ortamı.",
-        "features": [
-          "Karbon örgü modelleme",
-          "Kusur ve katkılama düzenleme",
-          "Yapı dışa aktarma"
-        ]
+        "description": "",
+        "features": []
       },
       "link": ""
     },
