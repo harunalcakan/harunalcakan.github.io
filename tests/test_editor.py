@@ -38,6 +38,15 @@ class EditorTests(unittest.TestCase):
                     status,receipt=post(data,state["token"],{"profile":{"data":png}})
                     self.assertEqual(status,200,receipt);self.assertTrue(receipt["ok"])
                     self.assertIn(b"Local save integration test.",get("/preview/index.html"))
+                    self.assertIn(b'<script src="/visual-editor.js" defer>',get("/preview/index.html"))
+                    self.assertNotIn(b'visual-editor.js',(editor.PUBLIC/"index.html").read_bytes())
+                    data["locales"]["en"]["hiddenSections"]=["index:research_focus"]
+                    self.assertEqual(post(data,state["token"])[0],200)
+                    self.assertNotIn(b'data-visual-section="index:research_focus"',get("/preview/index.html"))
+                    self.assertIn(b'data-visual-section="index:research_focus"',get("/preview/tr/index.html"))
+                    data["locales"]["en"]["hiddenSections"]=[]
+                    self.assertEqual(post(data,state["token"])[0],200)
+                    self.assertIn(b'data-visual-section="index:research_focus"',get("/preview/index.html"))
                     self.assertIn("aboutBio",json.loads(get("/api/state"))["data"]["locales"]["en"])
                     self.assertNotIn(b'Local save integration test.',get("/preview/about.html"))
                     data["locales"]["en"]["aboutBio"]="Independent About editor test."

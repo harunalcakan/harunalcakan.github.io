@@ -24,6 +24,22 @@ def safe_url(x):
     if not isinstance(x,str): return ""
     p=urlsplit(x)
     return x if p.scheme in ("https","http") and p.netloc and not any(c in x for c in '\r\n') else ""
+# Only these page sections are hideable; the source records remain intact.
+VISUAL_SECTIONS={
+    "index":("research_focus","notes","news","selected","contact"),
+    "about":("work","education","thesis","teaching"),
+    "research":("areas","projects","methods","interests"),
+    "contact":("profile",),
+}
+VISUAL_SECTION_IDS={f"{p}:{k}" for p,keys in VISUAL_SECTIONS.items() for k in keys}
+def visual_section_id(lang,page,title):
+    t=LABEL[lang]
+    extras={"news":("News" if lang=="en" else "Haberler"),
+            "interests":("Research interests" if lang=="en" else "Araştırma ilgileri")}
+    for key in VISUAL_SECTIONS.get(page,()):
+        if title==extras.get(key,t.get(key)):
+            return f"{page}:{key}"
+    return ""
 def validate(d):
     if not isinstance(d,dict) or set(d.get("locales",{})) != set(LANGS): raise ValueError("English and Turkish locale records required.")
     s=d["site"]
@@ -35,6 +51,12 @@ def validate(d):
         l=d["locales"][lang]
         l.setdefault("aboutBio","")
         if not isinstance(l["aboutBio"],str): raise ValueError(f"{lang}: Hakkımda metni yazı olmalıdır.")
+        for field in ("homeContactIntro","contactIntro"):
+            l.setdefault(field,LABEL[lang]["contact_intro"])
+            if not isinstance(l[field],str):raise ValueError(f"{lang}: İletişim metni yazı olmalıdır.")
+        hidden=l.setdefault("hiddenSections",[])
+        if not isinstance(hidden,list) or any(not isinstance(k,str) or k not in VISUAL_SECTION_IDS for k in hidden):
+            raise ValueError("Gizli bölüm seçimi geçersiz.")
         for k in ("title","lead","bio","affiliation"):
             if not isinstance(l[k],str) or not l[k].strip(): raise ValueError(f"{lang}: {k} required")
         for k in ("education","workExperience","teaching","projects","researchAreas","literatureNotes","news"):
@@ -130,6 +152,11 @@ def profile_photo(d,media,prefix):
     return f'<div class="portrait monogram" aria-hidden="true">{esc(initials)}</div>'
 def content(d,lang,page,media):
     l=d["locales"][lang]; t=LABEL[lang]; pub=d["publications"]; prefix="../" if lang=="tr" else ""; s=d["site"]
+    def visible_sec(title,body,cls=""):
+        key=visual_section_id(lang,page,title)
+        if key and key in l.get("hiddenSections",[]):return ""
+        result=sec(title,body,cls)
+        return result.replace("<section ",f'<section data-visual-section="{key}" ',1) if key and result else result
     cvlink=prefix+f"assets/cv/harun-nalcakan-cv-{lang}.pdf"
     download=a(cvlink,t["download"],"button primary")
     if page=="index":
@@ -137,18 +164,20 @@ def content(d,lang,page,media):
         home=f'<section class="hero"><div class="hero-main"><p class="eyebrow">{esc(l["title"])}</p><h1>{esc(s["name"])}</h1><p class="hero-lead">{esc(l["lead"])}</p><p class="bio">{esc(l["bio"])}</p><div class="actions">{download}{a("research.html",t["detail"],"button secondary")}</div></div><aside class="profile-card">{profile_photo(d,media,prefix)}<p class="affiliation">{esc(l["affiliation"])}</p><p class="muted">{esc(l["location"])}</p>{link_list(d)}</aside></section>'
         metrics=summary_metrics(d,lang)
         recent=l["literatureNotes"][:3]
-        notes_preview=sec(t["notes"],f'<p class="muted">{esc(l.get("notesIntro",t["notes_intro"]))}</p>'+notes_list(recent,lang)+a("notes.html",t["notes_all"]+" →","text-link")) if recent else ""
-        news = l.get("news",[]); updates = sec("News" if lang=="en" else "Haberler", "".join(f'<article class="pub"><h3>{esc(n.get("title"))}</h3><p class="muted">{esc(n.get("date"))}</p><p>{esc(n.get("summary"))}</p>{external(n.get("link"),"↗")}</article>' for n in news)) if news else ""
-        return home+metrics+updates+notes_preview+sec(t["research_focus"],f'<p class="focus">{esc(l["focus"])}</p><div class="areas">{cards}</div>')+sec(t["selected"],''.join(pub_item(x,lang,l) for x in sorted(pub["articles"],key=lambda p:int(p["year"]),reverse=True)[:3])+a("publications.html",t["allpub"]+" →","text-link"))+sec(t["contact"],f'<div class="contact-banner" id="contact"><p>{esc(t["contact_intro"])}</p>{a("mailto:"+s["email"],s["email"],"button secondary")}</div>')
+        notes_preview=visible_sec(t["notes"],f'<p class="muted">{esc(l.get("notesIntro",t["notes_intro"]))}</p>'+notes_list(recent,lang)+a("notes.html",t["notes_all"]+" →","text-link")) if recent else ""
+        news = l.get("news",[]); updates = visible_sec("News" if lang=="en" else "Haberler", "".join(f'<article class="pub"><h3>{esc(n.get("title"))}</h3><p class="muted">{esc(n.get("date"))}</p><p>{esc(n.get("summary"))}</p>{external(n.get("link"),"↗")}</article>' for n in news)) if news else ""
+        intro=l.get("homeContactIntro",t["contact_intro"])
+        contact_text=f'<p>{esc(intro)}</p>' if intro.strip() else ""
+        return home+metrics+updates+notes_preview+visible_sec(t["research_focus"],f'<p class="focus">{esc(l["focus"])}</p><div class="areas">{cards}</div>')+visible_sec(t["selected"],''.join(pub_item(x,lang,l) for x in sorted(pub["articles"],key=lambda p:int(p["year"]),reverse=True)[:3])+a("publications.html",t["allpub"]+" →","text-link"))+visible_sec(t["contact"],f'<div class="contact-banner" id="contact">{contact_text}{a("mailto:"+s["email"],s["email"],"button secondary")}</div>')
     if page=="about":
         thesis=l["thesis"]; details=" · ".join(f'{t[label]}: {esc(thesis[key])}' for key,label in (("type","thesis_type"),("language","thesis_lang"),("subject","thesis_subject")) if thesis.get(key))
         about_bio=f'<p class="lead about-bio">{esc(l["aboutBio"])}</p>' if l.get("aboutBio","").strip() else ""
-        return heading(t["about"])+about_bio+f'<div class="actions">{download}{a("cv.html",t["cv"],"button secondary")}</div>'+sec(t["work"],timeline(l["workExperience"],"role"))+sec(t["education"],timeline(l["education"],"degree"))+sec(t["thesis"],f'<article class="panel"><h3>{esc(thesis["title"])}</h3><p class="muted">{esc(thesis["institution"])} · {esc(thesis["year"])}</p><p class="small muted">{details}</p></article>')+sec(t["teaching"],chips([x["course"] for x in l["teaching"]]))
+        return heading(t["about"])+about_bio+f'<div class="actions">{download}{a("cv.html",t["cv"],"button secondary")}</div>'+visible_sec(t["work"],timeline(l["workExperience"],"role"))+visible_sec(t["education"],timeline(l["education"],"degree"))+visible_sec(t["thesis"],f'<article class="panel"><h3>{esc(thesis["title"])}</h3><p class="muted">{esc(thesis["institution"])} · {esc(thesis["year"])}</p><p class="small muted">{details}</p></article>')+visible_sec(t["teaching"],chips([x["course"] for x in l["teaching"]]))
     if page=="research":
         areas=''.join(f'<article class="panel research-area" id="{esc(r["id"])}"><h3>{esc(r["title"])}</h3><p>{esc(r["description"])}</p><div class="topics">'+''.join(f'<div><h4>{esc(x["title"])}</h4><p>{esc(x["description"])}</p></div>' for x in r.get("topics",[]))+'</div></article>' for r in l["researchAreas"])
         projects=''.join(f'<article class="pub"><p class="eyebrow">{esc(p["code"])} · {esc(p["role"])}</p><h3>{esc(p["title"])}</h3><p class="muted">{esc(p["type"])} · {esc(p["period"])}'+(f' · {esc(p["status"])}'+(f' ({t["as_recorded"]}: {esc(p["statusAsOf"])})' if p.get("statusAsOf") else "") if p.get("status") else "")+'</p></article>' for p in l["projects"])
         methods='<div class="method-grid">'+''.join(f'<article class="panel"><h3>{t[label]}</h3>{chips(l["methods"].get(key,[]))}</article>' for label,key in [("comp","computational"),("exp","experimental"),("tools","software"),("hardware","hardware")] if l["methods"].get(key))+'</div>'
-        return heading(t["research"],l["focus"])+sec(t["areas"],areas)+sec(t["projects"],projects)+sec(t["methods"],methods)+sec("Research interests" if lang=="en" else "Araştırma ilgileri",chips(l["researchInterests"]) if any(str(x).strip() for x in l["researchInterests"]) else "")
+        return heading(t["research"],l["focus"])+visible_sec(t["areas"],areas)+visible_sec(t["projects"],projects)+visible_sec(t["methods"],methods)+visible_sec("Research interests" if lang=="en" else "Araştırma ilgileri",chips(l["researchInterests"]) if any(str(x).strip() for x in l["researchInterests"]) else "")
     if page=="publications":
         metric=scholar_note(d,lang,True)
         citation_note=f'<p class="small muted">{esc("Article citations: Semantic Scholar, updated weekly when available. Saved records remain visible if a refresh fails." if lang=="en" else "Makale atıfları: Semantic Scholar, erişilebildiğinde haftalık güncelleme. Veri alınamazsa kayıtlı değerler gösterilir.")}</p>'
@@ -165,9 +194,9 @@ def content(d,lang,page,media):
             items.append(f'<article class="software-card"><div class="software-top"><span class="status {esc(x["status"])}">{esc(label)}</span></div><h2>{esc(x["name"])}</h2>{acronym}{description}{features}{link}</article>')
         return heading(t["software"],t["software_intro"])+(f'<div class="software-grid">{"".join(items)}</div>' if items else "")
     if page=="contact":
-        return heading(t["contact"],t["contact_intro"])+f'<div class="panel contact-card"><h2>{esc(s["name"])}</h2><p>{esc(l["title"])}</p><p class="muted">{esc(l["affiliation"])} · {esc(l["location"])}</p><p class="email">{a("mailto:"+s["email"],s["email"])}</p></div>'+sec(t["profile"],link_list(d))
+        return heading(t["contact"],l.get("contactIntro",t["contact_intro"]).strip())+f'<div class="panel contact-card"><h2>{esc(s["name"])}</h2><p>{esc(l["title"])}</p><p class="muted">{esc(l["affiliation"])} · {esc(l["location"])}</p><p class="email">{a("mailto:"+s["email"],s["email"])}</p></div>'+visible_sec(t["profile"],link_list(d))
     if page=="cv":
-        return heading(t["cv"],t["cvintro"])+f'<div class="actions no-print">{download}<button class="button secondary" id="print-cv" type="button">{t["print"]}</button></div><article class="cv-sheet"><h2>{esc(s["name"])}</h2><p>{esc(l["title"])}<br>{esc(l["affiliation"])}<br>{esc(s["email"])}</p>'+sec(t["education"],timeline(l["education"],"degree"))+sec(t["work"],timeline(l["workExperience"],"role"))+sec(t["teaching"],chips([x["course"] for x in l["teaching"]]))+sec(t["thesis"], f'<p>{esc(l["thesis"]["title"])} ({esc(l["thesis"]["year"])})</p>')+sec(t["projects"],''.join(f'<article class="pub"><h3>{esc(x["code"])} · {esc(x["role"])}</h3><p>{esc(x["title"])}</p><p class="muted">{esc(x["period"])}</p></article>' for x in l["projects"]))+sec(t["software"],''.join(f'<article class="pub"><h3>{esc(x["name"])} · {t[{"development":"dev","released":"released"}[x["status"]]]}</h3><p>{esc(x[lang]["description"])}</p></article>' for x in d["software"] if x["status"]!="draft"))+sec(t["articles"],''.join(pub_item(p,lang,l) for p in pub["articles"]))+sec(t["conferences"],''.join(pub_item(p,lang,l) for p in pub["conferences"]))+sec(t["methods"],chips(l["methods"]["computational"]+l["methods"]["experimental"]+l["methods"]["software"]))+'</article>'
+        return heading(t["cv"],t["cvintro"])+f'<div class="actions no-print">{download}<button class="button secondary" id="print-cv" type="button">{t["print"]}</button></div><article class="cv-sheet"><h2>{esc(s["name"])}</h2><p>{esc(l["title"])}<br>{esc(l["affiliation"])}<br>{esc(s["email"])}</p>'+visible_sec(t["education"],timeline(l["education"],"degree"))+visible_sec(t["work"],timeline(l["workExperience"],"role"))+visible_sec(t["teaching"],chips([x["course"] for x in l["teaching"]]))+visible_sec(t["thesis"], f'<p>{esc(l["thesis"]["title"])} ({esc(l["thesis"]["year"])})</p>')+visible_sec(t["projects"],''.join(f'<article class="pub"><h3>{esc(x["code"])} · {esc(x["role"])}</h3><p>{esc(x["title"])}</p><p class="muted">{esc(x["period"])}</p></article>' for x in l["projects"]))+visible_sec(t["software"],''.join(f'<article class="pub"><h3>{esc(x["name"])} · {t[{"development":"dev","released":"released"}[x["status"]]]}</h3><p>{esc(x[lang]["description"])}</p></article>' for x in d["software"] if x["status"]!="draft"))+visible_sec(t["articles"],''.join(pub_item(p,lang,l) for p in pub["articles"]))+visible_sec(t["conferences"],''.join(pub_item(p,lang,l) for p in pub["conferences"]))+visible_sec(t["methods"],chips(l["methods"]["computational"]+l["methods"]["experimental"]+l["methods"]["software"]))+'</article>'
     notes=l["literatureNotes"]; return heading(t["notes"],l.get("notesIntro",t["notes_intro"]))+(notes_list(notes,lang) if notes else f'<p class="muted">{esc(l.get("notesEmpty",t["no_notes"]))}</p>')
 
 def analytics_markup(d,lang,prefix):

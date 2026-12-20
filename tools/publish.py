@@ -18,7 +18,7 @@ PROJECT_FILES = {
     "assets/style.css", "assets/site.js", "assets/theme.js", "assets/favicon.svg",
     "assets/restore.css", "assets/analytics.js", "tools/citations.py", "content/citation_metrics.json", "tests/test_metrics.py", "assets/DejaVu-LICENSE.txt", "assets/DejaVuSans.ttf",
     "assets/DejaVuSans-Bold.ttf", "tools/build.py", "tools/cv.py",
-    "tools/editor.py", "tools/editor.html", "tools/editor.js", "tools/editor.css",
+    "tools/editor.py", "tools/editor.html", "tools/editor.js", "tools/editor.css", "tools/visual-editor.js",
     "tools/publish.py", "tools/restore_legacy.py", "tools/update_scholar.py",
     "tools/browser_check.py", "tools/Portfolio_Yonetim.cmd", "tests/test_editor.py", "tests/test_portfolio.py",
     "tests/test_legacy_restore.py", "tests/test_publish.py",

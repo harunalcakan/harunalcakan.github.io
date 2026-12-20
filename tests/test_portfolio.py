@@ -67,6 +67,37 @@ class PortfolioTests(unittest.TestCase):
             self.assertNotIn(l["aboutBio"],render(d,lang,"index",ROOT/"media"))
             l["aboutBio"]="   "
             self.assertNotIn('class="lead about-bio"',render(d,lang,"about",ROOT/"media"))
+    def test_visual_sections_preserve_source_and_stay_local(self):
+        import copy
+        d=copy.deepcopy(self.data)
+        for lang in ("en","tr"):
+            d["locales"][lang]["hiddenSections"]=[]
+            page=render(d,lang,"index",ROOT/"media")
+            self.assertIn('data-visual-section="index:research_focus"',page)
+            self.assertNotIn('visual-editor.js',page)
+            d["locales"][lang]["hiddenSections"]=["index:research_focus"]
+            self.assertNotIn('data-visual-section="index:research_focus"',render(d,lang,"index",ROOT/"media"))
+            self.assertIn(__import__("html").escape(d["locales"][lang]["focus"],quote=True),render(d,lang,"research",ROOT/"media"))
+            d["locales"][lang]["hiddenSections"]=[]
+            self.assertIn('data-visual-section="index:research_focus"',render(d,lang,"index",ROOT/"media"))
+    def test_contact_text_independence(self):
+        import copy
+        d=copy.deepcopy(self.data)
+        for lang in ("en","tr"):
+            loc=d["locales"][lang]
+            loc["hiddenSections"]=[]
+            loc.pop("homeContactIntro",None);loc.pop("contactIntro",None)
+            validate(d)
+            self.assertEqual(loc["homeContactIntro"],loc["contactIntro"])
+            loc["homeContactIntro"]="HOME CONTACT "+lang
+            loc["contactIntro"]="CONTACT PAGE "+lang
+            self.assertIn(loc["homeContactIntro"],render(d,lang,"index",ROOT/"media"))
+            self.assertNotIn(loc["contactIntro"],render(d,lang,"index",ROOT/"media"))
+            self.assertIn(loc["contactIntro"],render(d,lang,"contact",ROOT/"media"))
+            self.assertNotIn(loc["homeContactIntro"],render(d,lang,"contact",ROOT/"media"))
+            loc["homeContactIntro"]=""
+            self.assertIn('class="contact-banner" id="contact"><a ',render(d,lang,"index",ROOT/"media"))
+            self.assertIn(loc["contactIntro"],render(d,lang,"contact",ROOT/"media"))
     def test_all_internal_links(self):
         for path in self.output.rglob("*.html"):
             scanner=Scan();scanner.feed(path.read_text());self.assertEqual(len(scanner.ids),len(set(scanner.ids)),str(path))

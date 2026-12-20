@@ -84,13 +84,20 @@ class Handler(SimpleHTTPRequestHandler):
         path=urlsplit(self.path).path
         if path=="/api/state":
             with LOCK:return self.reply(200,{"data":read_data(),"token":TOKEN,"assets":current_assets()})
-        if path in ["/","/editor.js","/editor.css"]:
+        if path in ["/","/editor.js","/editor.css","/visual-editor.js"]:
             name="editor.html" if path=="/" else path[1:]
-            types={"editor.html":"text/html","editor.js":"text/javascript","editor.css":"text/css"}
+            types={"editor.html":"text/html","editor.js":"text/javascript","editor.css":"text/css","visual-editor.js":"text/javascript"}
             return self.reply(200,(ROOT/"tools"/name).read_bytes(),types[name]+"; charset=utf-8")
         if path=="/preview":self.send_response(302);self.send_header("Location","/preview/");self.end_headers();return
         if path.startswith("/preview/"):
             self.path=path[len("/preview"):]
+            # Inject editor controls only into local HTML responses, never public files.
+            target=Path(self.translate_path(self.path)).resolve()
+            if target.is_dir():target=target/"index.html"
+            if target.is_file() and target.suffix==".html" and target.is_relative_to(PUBLIC.resolve()):
+                with LOCK:
+                    html=target.read_text(encoding="utf-8")
+                return self.reply(200,html.replace("</body>",'<script src="/visual-editor.js" defer></script></body>',1),"text/html; charset=utf-8")
             return super().do_GET()
         return self.reply(404,{"error":"Not found"})
     def list_directory(self,path):self.send_error(404);return None
