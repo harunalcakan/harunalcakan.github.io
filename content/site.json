@@ -10,7 +10,9 @@
       "researchgate": "https://www.researchgate.net/profile/Harun-Nalcakan",
       "googleScholar": "https://scholar.google.com/citations?user=z6mdC6kAAAAJ&hl=en&oi=ao"
     },
-    "accent": "teal"
+    "accent": "teal",
+    "goatcounterCode": "",
+    "publicVisitCounter": "off"
   },
   "locales": {
     "en": {
@@ -79,7 +81,7 @@
           "role": "Researcher",
           "title": "Investigation of the Corrosion Resistance of Graphene-Doped Printed Electrodes in Electrochemical Cells Fabricated by Stereolithography/Fused Deposition Modeling and Their Application in the Amperometric Determination of Endocrine-Disrupting Nitro-Polycyclic Aromatic Hydrocarbons",
           "period": "Apr 2024 – Oct 2026",
-          "status": "Ongoing",
+          "status": "",
           "statusAsOf": "2026-09-03"
         }
       ],
@@ -250,7 +252,7 @@
           "role": "Araştırmacı",
           "title": "Stereolitografi/Eriyik Yığma Modellemesi ile Baskılanmış Elektrokimyasal Hücrelerde Grafen Katkılı Baskı Elektrotların Korozyon Dayanımının İncelenmesi ve Endokrin Bozucu Nitro-Polisiklik Aromatik Hidrokarbonların Amperometrik Tayininde Kullanımı",
           "period": "Nis 2024 – Eki 2026",
-          "status": "Yürüyen proje",
+          "status": "",
           "statusAsOf": "2026-09-03"
         }
       ],
