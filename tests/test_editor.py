@@ -38,6 +38,15 @@ class EditorTests(unittest.TestCase):
                     status,receipt=post(data,state["token"],{"profile":{"data":png}})
                     self.assertEqual(status,200,receipt);self.assertTrue(receipt["ok"])
                     self.assertIn(b"Local save integration test.",get("/preview/index.html"))
+                    self.assertIn("aboutBio",json.loads(get("/api/state"))["data"]["locales"]["en"])
+                    self.assertNotIn(b'Local save integration test.',get("/preview/about.html"))
+                    data["locales"]["en"]["aboutBio"]="Independent About editor test."
+                    self.assertEqual(post(data,state["token"])[0],200)
+                    self.assertIn(b"Independent About editor test.",get("/preview/about.html"))
+                    self.assertNotIn(b"Independent About editor test.",get("/preview/index.html"))
+                    data["locales"]["en"]["aboutBio"]=""
+                    self.assertEqual(post(data,state["token"])[0],200)
+                    self.assertNotIn(b'class="lead about-bio"',get("/preview/about.html"))
                     self.assertIn(b"News save integration test",get("/preview/index.html"))
                     self.assertIn(b"Editable Test Software",get("/preview/software.html"))
                     self.assertTrue((editor.PUBLIC/"assets/images/profile.png").is_file())

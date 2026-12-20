@@ -169,7 +169,8 @@
       "bio": "I am a Research Assistant in the Department of Chemistry at Ankara University and a PhD student in Physical Chemistry. My current research focuses on computational chemistry, with particular emphasis on molecular modeling, atomistic and molecular simulations, density functional theory (DFT) calculations, and molecular docking.\n\nIn addition, I have an experimental background in laser-induced graphene (LIG) synthesis and electrochemical sensor design from my thesis work.",
       "focus": "",
       "notesIntro": "",
-      "notesEmpty": "To be updated."
+      "notesEmpty": "To be updated.",
+      "aboutBio": ""
     },
     "tr": {
       "affiliation": "Ankara Üniversitesi Fen Fakültesi Kimya Bölümü",
@@ -325,7 +326,8 @@
       "bio": "Ankara Üniversitesi Kimya Bölümü'nde Araştırma Görevlisi ve Fizikokimya alanında doktora öğrencisiyim. Mevcut çalışmalarımı hesaplamalı kimya üzerine yoğunlaştırmakla birlikte moleküler modelleme, atomistik ve moleküler simülasyonlar, yoğunluk fonksiyonel teorisi (DFT) hesaplamaları ve moleküler kenetlenme (docking) konularında çalışmalar yürütüyorum.\n\nBuna ek olarak, tez çalışmalarımdan gelen lazer indüklenmiş grafen (LIG) sentezi ve elektrokimyasal sensör tasarımı konularında deneysel bir altyapıya sahibim.",
       "focus": "",
       "notesIntro": "",
-      "notesEmpty": "To be updated"
+      "notesEmpty": "To be updated",
+      "aboutBio": ""
     }
   },
   "publications": {

@@ -50,6 +50,23 @@ class PortfolioTests(unittest.TestCase):
                 self.assertIn("<h2>"+esc(item["name"])+"</h2>",software)
                 self.assertIn('class="status '+item["status"]+'"',software)
             self.assertIn('class="timeline"',render(d,lang,"about",ROOT/"media"))
+    def test_independent_about_biographies(self):
+        import copy
+        d=copy.deepcopy(self.data)
+        for lang in ("en","tr"):
+            l=d["locales"][lang]
+            l["bio"]="HOME BIO ONLY "+lang
+            l.pop("aboutBio",None)
+            validate(d)
+            self.assertEqual(l["aboutBio"],"")
+            self.assertNotIn('class="lead about-bio"',render(d,lang,"about",ROOT/"media"))
+            self.assertIn(l["bio"],render(d,lang,"index",ROOT/"media"))
+            l["aboutBio"]="ABOUT BIO ONLY "+lang
+            self.assertIn(l["aboutBio"],render(d,lang,"about",ROOT/"media"))
+            self.assertNotIn(l["bio"],render(d,lang,"about",ROOT/"media"))
+            self.assertNotIn(l["aboutBio"],render(d,lang,"index",ROOT/"media"))
+            l["aboutBio"]="   "
+            self.assertNotIn('class="lead about-bio"',render(d,lang,"about",ROOT/"media"))
     def test_all_internal_links(self):
         for path in self.output.rglob("*.html"):
             scanner=Scan();scanner.feed(path.read_text());self.assertEqual(len(scanner.ids),len(set(scanner.ids)),str(path))

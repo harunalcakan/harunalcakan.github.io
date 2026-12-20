@@ -33,6 +33,8 @@ def validate(d):
     if not s["name"].strip() or not re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+",s["email"]): raise ValueError("Valid name and email required.")
     for lang in LANGS:
         l=d["locales"][lang]
+        l.setdefault("aboutBio","")
+        if not isinstance(l["aboutBio"],str): raise ValueError(f"{lang}: Hakkımda metni yazı olmalıdır.")
         for k in ("title","lead","bio","affiliation"):
             if not isinstance(l[k],str) or not l[k].strip(): raise ValueError(f"{lang}: {k} required")
         for k in ("education","workExperience","teaching","projects","researchAreas","literatureNotes","news"):
@@ -140,7 +142,8 @@ def content(d,lang,page,media):
         return home+metrics+updates+notes_preview+sec(t["research_focus"],f'<p class="focus">{esc(l["focus"])}</p><div class="areas">{cards}</div>')+sec(t["selected"],''.join(pub_item(x,lang,l) for x in sorted(pub["articles"],key=lambda p:int(p["year"]),reverse=True)[:3])+a("publications.html",t["allpub"]+" →","text-link"))+sec(t["contact"],f'<div class="contact-banner" id="contact"><p>{esc(t["contact_intro"])}</p>{a("mailto:"+s["email"],s["email"],"button secondary")}</div>')
     if page=="about":
         thesis=l["thesis"]; details=" · ".join(f'{t[label]}: {esc(thesis[key])}' for key,label in (("type","thesis_type"),("language","thesis_lang"),("subject","thesis_subject")) if thesis.get(key))
-        return heading(t["about"])+f'<p class="lead about-bio">{esc(l["bio"])}</p><div class="actions">{download}{a("cv.html",t["cv"],"button secondary")}</div>'+sec(t["work"],timeline(l["workExperience"],"role"))+sec(t["education"],timeline(l["education"],"degree"))+sec(t["thesis"],f'<article class="panel"><h3>{esc(thesis["title"])}</h3><p class="muted">{esc(thesis["institution"])} · {esc(thesis["year"])}</p><p class="small muted">{details}</p></article>')+sec(t["teaching"],chips([x["course"] for x in l["teaching"]]))
+        about_bio=f'<p class="lead about-bio">{esc(l["aboutBio"])}</p>' if l.get("aboutBio","").strip() else ""
+        return heading(t["about"])+about_bio+f'<div class="actions">{download}{a("cv.html",t["cv"],"button secondary")}</div>'+sec(t["work"],timeline(l["workExperience"],"role"))+sec(t["education"],timeline(l["education"],"degree"))+sec(t["thesis"],f'<article class="panel"><h3>{esc(thesis["title"])}</h3><p class="muted">{esc(thesis["institution"])} · {esc(thesis["year"])}</p><p class="small muted">{details}</p></article>')+sec(t["teaching"],chips([x["course"] for x in l["teaching"]]))
     if page=="research":
         areas=''.join(f'<article class="panel research-area" id="{esc(r["id"])}"><h3>{esc(r["title"])}</h3><p>{esc(r["description"])}</p><div class="topics">'+''.join(f'<div><h4>{esc(x["title"])}</h4><p>{esc(x["description"])}</p></div>' for x in r.get("topics",[]))+'</div></article>' for r in l["researchAreas"])
         projects=''.join(f'<article class="pub"><p class="eyebrow">{esc(p["code"])} · {esc(p["role"])}</p><h3>{esc(p["title"])}</h3><p class="muted">{esc(p["type"])} · {esc(p["period"])}'+(f' · {esc(p["status"])}'+(f' ({t["as_recorded"]}: {esc(p["statusAsOf"])})' if p.get("statusAsOf") else "") if p.get("status") else "")+'</p></article>' for p in l["projects"])
