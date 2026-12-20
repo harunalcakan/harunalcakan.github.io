@@ -486,20 +486,12 @@
       "status": "development",
       "acronym": "",
       "en": {
-        "description": "A GROMACS-oriented research workflow tool under development for preparing protein–ligand systems, managing molecular dynamics stages, and organizing analysis and quality-control outputs.",
-        "features": [
-          "Protein–ligand preparation",
-          "MD workflow management",
-          "Analysis and quality control"
-        ]
+        "description": "",
+        "features": []
       },
       "tr": {
-        "description": "Protein–ligand sistemlerinin hazırlanması, moleküler dinamik aşamalarının yönetimi ve analiz ile kalite kontrol çıktılarının düzenlenmesi için geliştirilmekte olan GROMACS odaklı bir araştırma iş akışı aracı.",
-        "features": [
-          "Protein–ligand hazırlama",
-          "MD iş akışı yönetimi",
-          "Analiz ve kalite kontrol"
-        ]
+        "description": "",
+        "features": []
       },
       "link": ""
     },
