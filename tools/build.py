@@ -145,14 +145,22 @@ def content(d,lang,page,media):
         areas=''.join(f'<article class="panel research-area" id="{esc(r["id"])}"><h3>{esc(r["title"])}</h3><p>{esc(r["description"])}</p><div class="topics">'+''.join(f'<div><h4>{esc(x["title"])}</h4><p>{esc(x["description"])}</p></div>' for x in r.get("topics",[]))+'</div></article>' for r in l["researchAreas"])
         projects=''.join(f'<article class="pub"><p class="eyebrow">{esc(p["code"])} · {esc(p["role"])}</p><h3>{esc(p["title"])}</h3><p class="muted">{esc(p["type"])} · {esc(p["period"])}'+(f' · {esc(p["status"])}'+(f' ({t["as_recorded"]}: {esc(p["statusAsOf"])})' if p.get("statusAsOf") else "") if p.get("status") else "")+'</p></article>' for p in l["projects"])
         methods='<div class="method-grid">'+''.join(f'<article class="panel"><h3>{t[label]}</h3>{chips(l["methods"].get(key,[]))}</article>' for label,key in [("comp","computational"),("exp","experimental"),("tools","software"),("hardware","hardware")] if l["methods"].get(key))+'</div>'
-        return heading(t["research"],l["focus"])+sec(t["areas"],areas)+sec(t["projects"],projects)+sec(t["methods"],methods)+sec("Research interests" if lang=="en" else "Araştırma ilgileri",chips(l["researchInterests"]))+digital_ideas(d,lang)
+        return heading(t["research"],l["focus"])+sec(t["areas"],areas)+sec(t["projects"],projects)+sec(t["methods"],methods)+sec("Research interests" if lang=="en" else "Araştırma ilgileri",chips(l["researchInterests"]) if any(str(x).strip() for x in l["researchInterests"]) else "")
     if page=="publications":
         metric=scholar_note(d,lang,True)
         citation_note=f'<p class="small muted">{esc("Article citations: Semantic Scholar, updated weekly when available. Saved records remain visible if a refresh fails." if lang=="en" else "Makale atıfları: Semantic Scholar, erişilebildiğinde haftalık güncelleme. Veri alınamazsa kayıtlı değerler gösterilir.")}</p>'
         return heading(t["publications"])+f'<div class="actions">{a("#articles",t["articles"],"button secondary")}{a("#conferences",t["conferences"],"button secondary")}{external(s["links"].get("googleScholar"),"Google Scholar ↗","button secondary")}</div><section id="articles" class="section"><h2>{t["articles"]} <span class="count">{len(pub["articles"])}</span></h2>{citation_note}{pub_groups(pub["articles"],lang,l,d.get("_citation_metrics",{}),True)}</section><section id="conferences" class="section"><h2>{t["conferences"]} <span class="count">{len(pub["conferences"])}</span></h2>{pub_groups(pub["conferences"],lang,l)}</section>'+metric
     if page=="software":
-        items=''.join(f'<article class="software-card"><div class="software-top"><span class="software-mark" aria-hidden="true">{esc(x["name"][:2].upper())}</span><span class="status {esc(x["status"])}">{t[{"development":"dev","released":"released","draft":"draft"}[x["status"]]]}</span></div><h2>{esc(x["name"])}</h2><p class="small muted">{esc(x.get("acronym"))}</p><p>{esc(x[lang]["description"])}</p>{chips(x[lang]["features"])}{external(x.get("link"),("Project ↗" if lang=="en" else "Proje ↗"),"text-link")}</article>' for x in d["software"] if x["status"]!="draft")
-        return heading(t["software"],t["software_intro"])+f'<div class="software-grid">{items}</div>'+digital_ideas(d,lang)
+        # Uniform software cards, including concept-stage projects.
+        items=[]
+        for x in d["software"]:
+            label=t[{"development":"dev","released":"released","draft":"draft"}[x["status"]]]
+            acronym=f'<p class="small muted">{esc(x["acronym"])}</p>' if x.get("acronym") else ""
+            description=f'<p>{esc(x[lang]["description"])}</p>' if x[lang].get("description","").strip() else ""
+            features=chips(x[lang]["features"]) if x[lang].get("features") else ""
+            link=external(x.get("link"),"Project ↗" if lang=="en" else "Proje ↗","text-link")
+            items.append(f'<article class="software-card"><div class="software-top"><span class="status {esc(x["status"])}">{esc(label)}</span></div><h2>{esc(x["name"])}</h2>{acronym}{description}{features}{link}</article>')
+        return heading(t["software"],t["software_intro"])+(f'<div class="software-grid">{"".join(items)}</div>' if items else "")
     if page=="contact":
         return heading(t["contact"],t["contact_intro"])+f'<div class="panel contact-card"><h2>{esc(s["name"])}</h2><p>{esc(l["title"])}</p><p class="muted">{esc(l["affiliation"])} · {esc(l["location"])}</p><p class="email">{a("mailto:"+s["email"],s["email"])}</p></div>'+sec(t["profile"],link_list(d))
     if page=="cv":

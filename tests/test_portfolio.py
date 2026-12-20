@@ -30,6 +30,26 @@ class PortfolioTests(unittest.TestCase):
                 self.assertIn(esc(sw["name"]),text)
                 label=LABEL[lang][{"development":"dev","released":"released","draft":"draft"}[sw["status"]]]
                 self.assertIn(label,text)
+    def test_uniform_software_and_research(self):
+        from build import esc
+        import copy
+        d=copy.deepcopy(self.data)
+        for status in ("development","released","draft"):
+            d["software"].append({"name":"Layout Test "+status,"status":status,"acronym":"","link":"",
+                                  "en":{"description":"","features":[]},"tr":{"description":"","features":[]}})
+        for lang in ("en","tr"):
+            d["locales"][lang]["researchInterests"]=[]
+            software=render(d,lang,"software",ROOT/"media")
+            research=render(d,lang,"research",ROOT/"media")
+            self.assertEqual(software.count('class="software-card"'),len(d["software"]))
+            self.assertNotIn('class="software-mark"',software)
+            self.assertNotIn('class="idea-grid"',software)
+            self.assertNotIn('class="idea-grid"',research)
+            self.assertNotIn("Research interests" if lang=="en" else "Araştırma ilgileri",research)
+            for item in d["software"]:
+                self.assertIn("<h2>"+esc(item["name"])+"</h2>",software)
+                self.assertIn('class="status '+item["status"]+'"',software)
+            self.assertIn('class="timeline"',render(d,lang,"about",ROOT/"media"))
     def test_all_internal_links(self):
         for path in self.output.rglob("*.html"):
             scanner=Scan();scanner.feed(path.read_text());self.assertEqual(len(scanner.ids),len(set(scanner.ids)),str(path))

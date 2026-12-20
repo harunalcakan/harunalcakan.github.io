@@ -45,7 +45,8 @@ class LegacyTests(unittest.TestCase):
             self.assertIn("2026-08-31",site["index"])
             self.assertIn(html.escape(old["literatureNotesIntro"]),site["notes"])
             for oldidea in old["tools"]["developed"]:
-                self.assertIn(oldidea["name"],site["research"])
+                self.assertNotIn("<h3>"+html.escape(oldidea["name"])+"</h3>",site["research"])
+                self.assertNotIn('class="idea-grid"',site["research"])
                 self.assertIn(oldidea["name"],site["software"])
             for key in ("language","subject","type"):
                 self.assertIn(html.escape(l["thesis"][key]),site["about"])
