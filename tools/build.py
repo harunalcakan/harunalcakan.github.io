@@ -49,8 +49,8 @@ def validate(d):
     for sw in d["software"]:
         if sw["status"] not in ("development","released","draft") or not sw["name"].strip(): raise ValueError("Invalid software name/status")
         if sw.get("link") and not safe_url(sw["link"]): raise ValueError("Invalid software link")
-        for lang in LANGS:
-            if not sw[lang]["description"].strip(): raise ValueError("Software descriptions required in both languages")
+        # Software descriptions are optional in either language.
+        # A missing translation must never prevent saving unrelated sections.
     if s.get("accent","teal") not in ("teal","blue","violet"): raise ValueError("Invalid accent")
     return d
 def read_data(path=ROOT/"content/site.json"): return validate(json.loads(path.read_text(encoding="utf-8")))

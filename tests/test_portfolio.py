@@ -25,8 +25,11 @@ class PortfolioTests(unittest.TestCase):
     def test_bilingual_and_status(self):
         for lang in ["en","tr"]:
             p=self.output/("tr" if lang=="tr" else "")/"software.html";text=p.read_text()
-            self.assertIn("COLLUM",text);self.assertIn("GMXKit",text)
-            self.assertIn("In development" if lang=="en" else "Geliştirme aşamasında",text)
+            from build import LABEL, esc
+            for sw in self.data["software"]:
+                self.assertIn(esc(sw["name"]),text)
+                label=LABEL[lang][{"development":"dev","released":"released","draft":"draft"}[sw["status"]]]
+                self.assertIn(label,text)
     def test_all_internal_links(self):
         for path in self.output.rglob("*.html"):
             scanner=Scan();scanner.feed(path.read_text());self.assertEqual(len(scanner.ids),len(set(scanner.ids)),str(path))

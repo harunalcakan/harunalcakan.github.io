@@ -30,10 +30,16 @@ class EditorTests(unittest.TestCase):
                     self.assertEqual(post(invalid,state["token"])[0],400)
                     self.assertEqual(editor.CONTENT.read_bytes(),original_bytes)
                     data["locales"]["en"]["bio"]="Local save integration test."
+                    data["software"]=[{"name":"Editable Test Software","status":"development","acronym":"","link":"",
+                        "en":{"description":"English description only","features":[]},
+                        "tr":{"description":"","features":[]}}]
+                    data["locales"]["en"]["news"]=[{"title":"News save integration test","date":"","summary":"","link":""}]
                     png="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZV0AAAAASUVORK5CYII="
                     status,receipt=post(data,state["token"],{"profile":{"data":png}})
                     self.assertEqual(status,200,receipt);self.assertTrue(receipt["ok"])
                     self.assertIn(b"Local save integration test.",get("/preview/index.html"))
+                    self.assertIn(b"News save integration test",get("/preview/index.html"))
+                    self.assertIn(b"Editable Test Software",get("/preview/software.html"))
                     self.assertTrue((editor.PUBLIC/"assets/images/profile.png").is_file())
                     self.assertTrue((root/receipt["backup"]/"site.json").is_file())
                     self.assertEqual(post(data,state["token"],{"profile":None})[0],200)

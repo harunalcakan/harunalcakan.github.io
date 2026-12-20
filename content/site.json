@@ -181,8 +181,8 @@
       "lead": "Computational chemistry, molecular simulation and functional materials",
       "bio": "I am a research assistant in the Department of Chemistry at Ankara University and a PhD student in physical chemistry. My research connects molecular modeling, atomistic simulation and the study of functional materials, with an experimental background in electrochemistry. I am particularly interested in reproducible computational workflows, protein–ligand interactions and the modeling of molecular and material systems.",
       "focus": "My current interests include molecular dynamics, quantum chemical modeling, surface chemistry and practical scientific software development.",
-      "notesIntro": "Short notes from my literature reading — methods, ideas, and takeaways worth sharing.",
-      "notesEmpty": "No reading notes yet. Notes from my literature reading will appear here as I add them."
+      "notesIntro": "",
+      "notesEmpty": "To be updated."
     },
     "tr": {
       "affiliation": "Ankara Üniversitesi Fen Fakültesi Kimya Bölümü",
@@ -352,8 +352,8 @@
       "lead": "Hesaplamalı kimya, moleküler simülasyon ve işlevsel malzemeler",
       "bio": "Ankara Üniversitesi Kimya Bölümünde araştırma görevlisi ve fizikokimya doktora öğrencisiyim. Araştırmalarım moleküler modelleme, atomistik simülasyon ve işlevsel malzemeler üzerine yoğunlaşırken elektrokimya alanındaki deneysel geçmişimden de yararlanıyorum. Tekrarlanabilir hesaplamalı iş akışları, protein–ligand etkileşimleri ve moleküler ve malzeme sistemlerinin modellenmesi başlıca ilgi alanlarım.",
       "focus": "Güncel araştırma ilgilerim moleküler dinamik, kuantum kimyasal modelleme, yüzey kimyası ve bilimsel yazılım geliştirmeyi kapsıyor.",
-      "notesIntro": "Okuduğum literatürden kısa notlar — yöntemler, fikirler ve paylaşmaya değer bulduğum çıkarımlar.",
-      "notesEmpty": "Henüz not eklenmedi. Literatürden derlediğim notları zamanla burada paylaşacağım."
+      "notesIntro": "",
+      "notesEmpty": "To be updated"
     }
   },
   "publications": {
