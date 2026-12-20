@@ -140,14 +140,7 @@
           ]
         }
       ],
-      "researchInterests": [
-        "ADME / ADMET Profiling",
-        "Cheminformatics",
-        "DFT",
-        "Materials Characterization",
-        "Molecular Docking",
-        "Molecular Dynamics"
-      ],
+      "researchInterests": [],
       "literatureNotes": [],
       "news": [],
       "methods": {
@@ -156,28 +149,20 @@
           "Gaussian",
           "GROMACS",
           "Quantum ESPRESSO",
-          "VESTA",
-          "VMD"
+          "VESTA"
         ],
         "computational": [
-          "Molecular dynamics (MD)",
-          "Density functional theory (DFT)",
-          "Molecular docking",
-          "Cheminformatics and ADMET profiling",
-          "Model preparation and reproducible simulation workflows"
+          "Molecular Dynamics (MD)",
+          "Density Functional Theory (DFT)",
+          "Molecular Docking",
+          "Cheminformatics"
         ],
         "experimental": [
-          "Electrochemistry (cyclic voltammetry, amperometry)",
-          "Conductive polymer and laser-induced graphene electrode preparation",
-          "Materials characterization",
-          "Additive manufacturing",
-          "Physical Chemistry"
+          "Physical Chemistry",
+          "Electrochemistry",
+          "Material Characterization"
         ],
-        "hardware": [
-          "Creality Falcon 2",
-          "3D printers",
-          "Laboratory equipment"
-        ]
+        "hardware": []
       },
       "title": "Research Assistant · PhD Student in Physical Chemistry",
       "lead": "Computational chemistry, molecular simulation and functional materials",
@@ -311,14 +296,7 @@
           ]
         }
       ],
-      "researchInterests": [
-        "ADME / ADMET Profilleme",
-        "DFT",
-        "Kemoinformatik",
-        "Malzeme Karakterizasyonu",
-        "Moleküler Dinamik",
-        "Moleküler Kenetleme"
-      ],
+      "researchInterests": [],
       "literatureNotes": [],
       "news": [],
       "methods": {
@@ -327,28 +305,20 @@
           "Gaussian",
           "GROMACS",
           "Quantum ESPRESSO",
-          "VESTA",
-          "VMD"
+          "VESTA"
         ],
         "computational": [
-          "Moleküler dinamik (MD)",
-          "Yoğunluk fonksiyoneli teorisi (DFT)",
-          "Moleküler kenetleme",
-          "Kemoinformatik ve ADMET profilleme",
-          "Model hazırlama ve tekrarlanabilir simülasyon iş akışları"
+          "Moleküler Dinamik (MD)",
+          "Yoğunluk Fonksiyonel Teorisi (DFT)",
+          "Moleküler Kenetleme",
+          "Kemoinformatik"
         ],
         "experimental": [
-          "Elektrokimya (döngüsel voltametri, amperometri)",
-          "İletken polimer ve lazerle indüklenen grafen elektrot hazırlama",
-          "Malzeme karakterizasyonu",
-          "Eklemeli imalat",
-          "Fizikokimya"
+          "Fizikokimya",
+          "Elektrokimya",
+          "Malzeme Karakterizasyonu"
         ],
-        "hardware": [
-          "Creality Falcon 2",
-          "3B yazıcılar",
-          "Laboratuvar ekipmanı"
-        ]
+        "hardware": []
       },
       "title": "Araştırma Görevlisi · Fizikokimya Doktora Öğrencisi",
       "lead": "Hesaplamalı kimya, moleküler simülasyon ve işlevsel malzemeler",
