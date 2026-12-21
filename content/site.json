@@ -88,8 +88,8 @@
       "researchAreas": [
         {
           "id": "computational-biomedicine",
-          "title": "Computational Biomedicine & Drug Discovery",
-          "description": "Integrating molecular docking, molecular dynamics (MD) simulations, and AI-boosted in silico ADMET screening to accelerate rational drug design and characterize biomolecular recognition mechanisms.",
+          "title": "Computational Drug Design and Discovery",
+          "description": "",
           "topics": [
             {
               "title": "Structure- & Ligand-Based Drug Design",
@@ -107,8 +107,8 @@
         },
         {
           "id": "materials-energy",
-          "title": "Materials, Energy & Surface Modeling",
-          "description": "Quantum mechanical (QM/DFT) modeling and multiscale simulations of surfaces, functional nanomaterials, and optoelectronic interfaces.",
+          "title": "Material Modeling",
+          "description": "",
           "topics": [
             {
               "title": "Solar Energy Conversion (DSSC)",
@@ -126,8 +126,8 @@
         },
         {
           "id": "electrochemistry",
-          "title": "Electrochemistry & Functional Materials",
-          "description": "Experimental research experience in electrochemical interfaces and conductive materials, including laser-induced graphene and additive manufacturing.",
+          "title": "Experimental Studies",
+          "description": "",
           "topics": [
             {
               "title": "Electrode materials",
@@ -238,7 +238,7 @@
           "role": "Araştırmacı",
           "title": "Sülfonamid Türevlerinin Karbonik Anhidraz Enzimleri ile Etkileşimlerinin Yoğunluk Fonksiyonel Teorisi Moleküler Kenetleme Moleküler Dinamik ve ADMET Yöntemleriyle İncelenmesi ve Bazı Nanopartikül Yüzeylerindeki Adsorpsiyon Davranışlarının Teorik ve Deneysel Olarak Değerlendirilmesi",
           "period": "Ara 2025 – Haz 2027",
-          "status": "Yürüyen proje"
+          "status": ""
         },
         {
           "code": "FBA-2024-3247",
@@ -253,8 +253,8 @@
       "researchAreas": [
         {
           "id": "computational-biomedicine",
-          "title": "Hesaplamalı Biyokimya ve İlaç Keşfi",
-          "description": "Rasyonel ilaç tasarımını hızlandırmak ve biyomoleküler tanıma mekanizmalarını karakterize etmek için moleküler kenetleme, moleküler dinamik (MD) simülasyonları ve yapay zekâ destekli in silico ADMET taramasını bütünleştiriyorum.",
+          "title": "Hesaplamalı İlaç Tasarımı ve Keşfi",
+          "description": "",
           "topics": [
             {
               "title": "Yapı ve Ligand Temelli İlaç Tasarımı",
@@ -272,8 +272,8 @@
         },
         {
           "id": "materials-energy",
-          "title": "Malzeme, Enerji ve Yüzey Modellemesi",
-          "description": "Yüzeylerin, işlevsel nanomalzemelerin ve optoelektronik arayüzlerin kuantum mekaniksel (QM/DFT) modellemesi ve çok ölçekli simülasyonları.",
+          "title": "Malzeme Modelleme",
+          "description": "",
           "topics": [
             {
               "title": "Güneş Enerjisi Dönüşümü (DSSC)",
@@ -291,8 +291,8 @@
         },
         {
           "id": "electrochemistry",
-          "title": "Elektrokimya ve İşlevsel Malzemeler",
-          "description": "Lazerle indüklenen grafen ve eklemeli imalat dahil olmak üzere elektrokimyasal arayüzler ve iletken malzemeler üzerine deneysel araştırma deneyimi.",
+          "title": "Deneysel Çalışmalar",
+          "description": "",
           "topics": [
             {
               "title": "Elektrot malzemeleri",
