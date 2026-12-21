@@ -88,54 +88,46 @@
       "researchAreas": [
         {
           "id": "computational-biomedicine",
-          "title": "Computational Drug Design and Discovery",
-          "description": "",
+          "title": "Computational Chemistry & Molecular Modeling",
+          "description": "Research interests in computational approaches to molecular systems and their interactions.",
           "topics": [
             {
-              "title": "Structure- & Ligand-Based Drug Design",
-              "description": "Kinase and enzyme inhibition campaigns focusing on JAK1/JAK2, LIMK1, TRK, KRAS, SGLT1, and dual CA I/II inhibitors."
+              "title": "Molecular Interactions",
+              "description": "Molecular docking, molecular dynamics simulations and computational investigation of protein–ligand interactions."
             },
             {
-              "title": "Immuno-Oncology & Dual Inhibitors",
-              "description": "Rational design of bifunctional scaffolds targeting Integrin/PD-L1 pathways."
-            },
-            {
-              "title": "Bio-Optical Probes & Protein Interactions",
-              "description": "Recognition kinetics and binding mechanisms of tailored D-A/D-A-D type NIR AIEgens with serum albumins (HSA/BSA) and applications in photodynamic therapy (PDT)."
+              "title": "Quantum Chemistry",
+              "description": "Electronic structure calculations and DFT-based studies of molecular systems."
             }
           ]
         },
         {
           "id": "materials-energy",
-          "title": "Material Modeling",
-          "description": "",
+          "title": "Computational Materials Chemistry",
+          "description": "Interest in atomistic and quantum chemical modeling of materials and interfaces.",
           "topics": [
             {
-              "title": "Solar Energy Conversion (DSSC)",
-              "description": "Rational design and photophysical characterization of bis-N,N-dimethylaniline-based D-π-A photosensitizers with divergent linkers for dye-sensitized solar cells."
+              "title": "Materials & Surface Modeling",
+              "description": "Computational investigation of material properties, surfaces and molecular adsorption."
             },
             {
-              "title": "Extraterrestrial Surface Chemistry & ISRU",
-              "description": "Computational surface modeling of lunar ilmenite interfaces for CO₂ capture and in-situ resource utilization."
-            },
-            {
-              "title": "Nanocarriers & Adsorption Dynamics",
-              "description": "Quantum mechanical evaluation of drug delivery systems utilizing single-walled carbon nanotubes (SWCNT) and active pharmaceutical complexes."
+              "title": "Carbon-Based Materials",
+              "description": "Atomistic modeling of graphene-based structures and related carbon materials."
             }
           ]
         },
         {
           "id": "electrochemistry",
-          "title": "Experimental Studies",
-          "description": "",
+          "title": "Experimental Research Background",
+          "description": "Previous experimental research experience in electrochemistry and functional materials.",
           "topics": [
             {
-              "title": "Electrode materials",
-              "description": "MSc research on conductive PLA-based 3D-printed electrodes and amperometric determination of nitro-polycyclic aromatic hydrocarbons."
+              "title": "Electrochemistry",
+              "description": "Previous experimental research involving conductive electrodes and electrochemical measurements."
             },
             {
-              "title": "Structure–property relationships",
-              "description": "Investigation of laser-induced graphene on supported polyimide and related characterization approaches."
+              "title": "Functional Materials",
+              "description": "Experimental studies involving laser-induced graphene and material characterization."
             }
           ]
         }
@@ -257,54 +249,46 @@
       "researchAreas": [
         {
           "id": "computational-biomedicine",
-          "title": "Hesaplamalı İlaç Tasarımı ve Keşfi",
-          "description": "",
+          "title": "Hesaplamalı Kimya ve Moleküler Modelleme",
+          "description": "Moleküler sistemlerin ve etkileşimlerinin hesaplamalı yöntemlerle incelenmesine yönelik araştırma ilgileri.",
           "topics": [
             {
-              "title": "Yapı ve Ligand Temelli İlaç Tasarımı",
-              "description": "JAK1/JAK2, LIMK1, TRK, KRAS, SGLT1 ve çift CA I/II inhibitörlerine odaklanan kinaz ve enzim inhibisyonu çalışmaları."
+              "title": "Moleküler Etkileşimler",
+              "description": "Moleküler kenetleme, moleküler dinamik simülasyonları ve protein–ligand etkileşimlerinin hesaplamalı olarak incelenmesi."
             },
             {
-              "title": "İmmüno-onkoloji ve Çift İnhibitörler",
-              "description": "Integrin/PD-L1 yollarını hedefleyen bifonksiyonel iskeletlerin rasyonel tasarımı."
-            },
-            {
-              "title": "Biyo-optik Problar ve Protein Etkileşimleri",
-              "description": "Özel tasarlanmış D-A/D-A-D tipindeki NIR AIEgenlerin serum albuminleri (HSA/BSA) ile tanıma kinetiği ve bağlanma mekanizmaları; fotodinamik terapi (PDT) uygulamaları."
+              "title": "Kuantum Kimyası",
+              "description": "Elektronik yapı hesaplamaları ve moleküler sistemlerin yoğunluk fonksiyoneli teorisi (DFT) ile incelenmesi."
             }
           ]
         },
         {
           "id": "materials-energy",
-          "title": "Malzeme Modelleme",
-          "description": "",
+          "title": "Hesaplamalı Malzeme Kimyası",
+          "description": "Malzemelerin ve arayüzlerin atomistik ve kuantum kimyasal olarak modellenmesine yönelik araştırma ilgileri.",
           "topics": [
             {
-              "title": "Güneş Enerjisi Dönüşümü (DSSC)",
-              "description": "Boya duyarlı güneş hücreleri için farklı bağlayıcılara sahip bis-N,N-dimetilanilin temelli D-π-A fotosensitizerlerin rasyonel tasarımı ve fotofiziksel karakterizasyonu."
+              "title": "Malzeme ve Yüzey Modellemesi",
+              "description": "Malzeme özelliklerinin, yüzeylerin ve moleküler adsorpsiyonun hesaplamalı olarak incelenmesi."
             },
             {
-              "title": "Dünya Dışı Yüzey Kimyası ve ISRU",
-              "description": "CO₂ yakalama ve yerinde kaynak kullanımı (ISRU) için ay ilmenit arayüzlerinin hesaplamalı yüzey modellemesi."
-            },
-            {
-              "title": "Nanotaşıyıcılar ve Adsorpsiyon Dinamiği",
-              "description": "Tek duvarlı karbon nanotüpler (SWCNT) ve aktif farmasötik kompleksler kullanan ilaç salım sistemlerinin kuantum mekaniksel değerlendirilmesi."
+              "title": "Karbon Temelli Malzemeler",
+              "description": "Grafen temelli yapıların ve ilgili karbon malzemelerin atomistik olarak modellenmesi."
             }
           ]
         },
         {
           "id": "electrochemistry",
-          "title": "Deneysel Çalışmalar",
-          "description": "",
+          "title": "Deneysel Araştırma Geçmişi",
+          "description": "Elektrokimya ve işlevsel malzemeler üzerine önceki deneysel araştırma deneyimi.",
           "topics": [
             {
-              "title": "Elektrot malzemeleri",
-              "description": "İletken PLA tabanlı 3B baskılı elektrotlar ve nitro-polisiklik aromatik hidrokarbonların amperometrik tayini üzerine yüksek lisans çalışması."
+              "title": "Elektrokimya",
+              "description": "İletken elektrotlar ve elektrokimyasal ölçümler üzerine önceki deneysel araştırmalar."
             },
             {
-              "title": "Yapı–özellik ilişkileri",
-              "description": "Destekli poliimid üzerinde lazerle indüklenen grafen ve ilgili karakterizasyon yaklaşımlarının incelenmesi."
+              "title": "İşlevsel Malzemeler",
+              "description": "Lazerle indüklenen grafen ve malzeme karakterizasyonuna yönelik deneysel araştırmalar."
             }
           ]
         }
