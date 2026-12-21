@@ -74,6 +74,13 @@ def validate(d):
             if "hidden" in record and type(record["hidden"]) is not bool:raise ValueError("Buton görünürlüğü geçersiz.")
             if "url" in record and (key=="cv:print" or not valid_button_url(record["url"])):
                 raise ValueError("Buton bağlantısı geçersiz. HTTPS, mailto veya mevcut sayfa adresi kullanın.")
+        method_labels=l.setdefault("methodLabels",{})
+        if not isinstance(method_labels,dict) or set(method_labels)-{"heading","computational","experimental","software","hardware"} or any(not isinstance(v,str) for v in method_labels.values()):
+            raise ValueError("Invalid method labels")
+        methods=l["methods"]
+        for k in ("computational","experimental","software","hardware"):
+            methods.setdefault(k,[])
+            if not isinstance(methods[k],list) or any(not isinstance(v,str) for v in methods[k]):raise ValueError("Invalid method list")
         hidden=l.setdefault("hiddenSections",[])
         if not isinstance(hidden,list) or any(not isinstance(k,str) or k not in VISUAL_SECTION_IDS for k in hidden):
             raise ValueError("Gizli bölüm seçimi geçersiz.")
@@ -181,8 +188,8 @@ def profile_photo(d,media,prefix):
     return f'<div class="portrait monogram" aria-hidden="true">{esc(initials)}</div>'
 def content(d,lang,page,media):
     l=d["locales"][lang]; t=LABEL[lang]; pub=d["publications"]; prefix="../" if lang=="tr" else ""; s=d["site"]
-    def visible_sec(title,body,cls=""):
-        key=visual_section_id(lang,page,title)
+    def visible_sec(title,body,cls="",section_key=None):
+        key=section_key or visual_section_id(lang,page,title)
         if key and key in l.get("hiddenSections",[]):return ""
         result=sec(title,body,cls)
         return result.replace("<section ",f'<section data-visual-section="{key}" ',1) if key and result else result
@@ -205,8 +212,9 @@ def content(d,lang,page,media):
     if page=="research":
         areas=''.join(f'<article class="panel research-area" id="{esc(r["id"])}"><h3>{esc(r["title"])}</h3><p>{esc(r["description"])}</p><div class="topics">'+''.join(f'<div><h4>{esc(x["title"])}</h4><p>{esc(x["description"])}</p></div>' for x in r.get("topics",[]))+'</div></article>' for r in l["researchAreas"])
         projects=''.join(f'<article class="pub"><p class="eyebrow">{esc(p["code"])} · {esc(p["role"])}</p><h3>{esc(p["title"])}</h3><p class="muted">{esc(p["type"])} · {esc(p["period"])}'+(f' · {esc(p["status"])}'+(f' ({t["as_recorded"]}: {esc(p["statusAsOf"])})' if p.get("statusAsOf") else "") if p.get("status") else "")+'</p></article>' for p in l["projects"])
-        methods='<div class="method-grid">'+''.join(f'<article class="panel"><h3>{t[label]}</h3>{chips(l["methods"].get(key,[]))}</article>' for label,key in [("comp","computational"),("exp","experimental"),("tools","software"),("hardware","hardware")] if l["methods"].get(key))+'</div>'
-        return heading(t["research"],l["focus"])+visible_sec(t["areas"],areas)+visible_sec(t["projects"],projects)+visible_sec(t["methods"],methods)+visible_sec("Research interests" if lang=="en" else "Araştırma ilgileri",chips(l["researchInterests"]) if any(str(x).strip() for x in l["researchInterests"]) else "")
+        ml=l.get("methodLabels",{})
+        methods='<div class="method-grid">'+''.join(f'<article class="panel"><h3>{esc(ml.get(key) or t[label])}</h3>{chips(l["methods"].get(key,[]))}</article>' for label,key in [("comp","computational"),("exp","experimental"),("tools","software"),("hardware","hardware")] if any(x.strip() for x in l["methods"].get(key,[])))+'</div>'
+        return heading(t["research"],l["focus"])+visible_sec(t["areas"],areas)+visible_sec(t["projects"],projects)+visible_sec(ml.get("heading") or t["methods"],methods,section_key="research:methods")+visible_sec("Research interests" if lang=="en" else "Araştırma ilgileri",chips(l["researchInterests"]) if any(str(x).strip() for x in l["researchInterests"]) else "")
     if page=="publications":
         metric=scholar_note(d,lang,True)
         citation_note=f'<p class="small muted">{esc("Article citations: Semantic Scholar, updated weekly when available. Saved records remain visible if a refresh fails." if lang=="en" else "Makale atıfları: Semantic Scholar, erişilebildiğinde haftalık güncelleme. Veri alınamazsa kayıtlı değerler gösterilir.")}</p>'

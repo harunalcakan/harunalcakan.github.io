@@ -112,7 +112,20 @@ async function edit(e){
  const field=textTarget(d,e),rec=field?null:recordTarget(d,e);
  open("Sayfada düzenle");
  const buttons=[];
- if(sec==="index:contact"||(page==="contact"&&sec!=="contact:profile")){
+ if(sec==="research:methods"){
+  const defaults={en:{heading:"Methods & tools",computational:"Computational",experimental:"Experimental",software:"Software",hardware:"Hardware & laboratory infrastructure"},tr:{heading:"Yöntemler ve araçlar",computational:"Hesaplamalı",experimental:"Deneysel",software:"Yazılımlar",hardware:"Donanım ve laboratuvar altyapısı"}};
+  const edits=[];
+  dialog.append(el("p","Başlıkları ve etiketleri iki dilde ayrı düzenle. Her satıra bir yöntem veya araç yaz; kaldırmak için satırı sil. Boş kategori gösterilmez. Yöntem listeleri akademik CV’de de kullanılabilir."));
+  for(const language of [lang,lang==="en"?"tr":"en"]){
+   const loc=d.locales[language], names=loc.methodLabels||{};
+   dialog.append(el("h2",language==="en"?"English":"Türkçe"));
+   edits.push([language,"heading",addField(dialog,"Bölüm başlığı",names.heading||defaults[language].heading),null]);
+   for(const k of ["computational","experimental","software","hardware"]){
+    edits.push([language,k,addField(dialog,defaults[language][k]+" — başlık",names[k]||defaults[language][k]),addField(dialog,"Etiketler (her satıra bir tane)",loc.methods[k]||[])]);
+   }
+  }
+  buttons.push(button("Kaydet",()=>change(snap,data=>{for(const [language,k,getTitle,getItems] of edits){const loc=data.locales[language];(loc.methodLabels??={})[k]=getTitle().trim();if(getItems)loc.methods[k]=getItems();}}),"primary"));
+ }else if(sec==="index:contact"||(page==="contact"&&sec!=="contact:profile")){
   const home=sec==="index:contact",key=home?"homeContactIntro":"contactIntro";
   const heading=home?"Ana sayfa iletişim metni":"İletişim sayfası giriş metni";
   const translations=[
