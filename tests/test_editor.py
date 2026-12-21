@@ -40,6 +40,8 @@ class EditorTests(unittest.TestCase):
                     self.assertIn(b"Local save integration test.",get("/preview/index.html"))
                     self.assertIn(b'<script src="/visual-editor.js" defer>',get("/preview/index.html"))
                     self.assertNotIn(b'visual-editor.js',(editor.PUBLIC/"index.html").read_bytes())
+                    for lang in ("en", "tr"):
+                        data["locales"][lang]["hiddenSections"]=[]
                     data["locales"]["en"]["hiddenSections"]=["index:research_focus"]
                     self.assertEqual(post(data,state["token"])[0],200)
                     self.assertNotIn(b'data-visual-section="index:research_focus"',get("/preview/index.html"))

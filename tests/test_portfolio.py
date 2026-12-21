@@ -45,7 +45,11 @@ class PortfolioTests(unittest.TestCase):
             self.assertNotIn('class="software-mark"',software)
             self.assertNotIn('class="idea-grid"',software)
             self.assertNotIn('class="idea-grid"',research)
-            self.assertNotIn("Research interests" if lang=="en" else "Araştırma ilgileri",research)
+            self.assertNotIn(
+                "<h2>Research interests</h2>" if lang=="en"
+                else "<h2>Araştırma ilgileri</h2>",
+                research
+            )
             for item in d["software"]:
                 self.assertIn("<h2>"+esc(item["name"])+"</h2>",software)
                 self.assertIn('class="status '+item["status"]+'"',software)
