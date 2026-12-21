@@ -175,7 +175,8 @@
       "contactIntro": "Feel free to contact me by email for anything.",
       "hiddenSections": [
         "index:research_focus",
-        "index:selected"
+        "index:selected",
+        "index:contact"
       ],
       "buttonOverrides": {
         "about:cv": {
@@ -343,7 +344,8 @@
       "contactIntro": "Bana eposta üzerinden ulaşabilirsiniz.",
       "hiddenSections": [
         "index:research_focus",
-        "index:selected"
+        "index:selected",
+        "index:contact"
       ],
       "buttonOverrides": {
         "about:cv": {
