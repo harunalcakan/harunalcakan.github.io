@@ -171,9 +171,12 @@
       "notesIntro": "",
       "notesEmpty": "To be updated.",
       "aboutBio": "",
-      "homeContactIntro": "Contact me by email.",
+      "homeContactIntro": "Feel free to reach out via email",
       "contactIntro": "For research collaboration, academic enquiries and scientific software discussions, please contact me by email.",
-      "hiddenSections": [],
+      "hiddenSections": [
+        "index:research_focus",
+        "index:selected"
+      ],
       "buttonOverrides": {
         "about:cv": {
           "hidden": true
@@ -336,9 +339,12 @@
       "notesIntro": "",
       "notesEmpty": "To be updated",
       "aboutBio": "",
-      "homeContactIntro": "İletişim için:",
+      "homeContactIntro": "Bana e-posta üzerinden ulaşabilirsiniz.",
       "contactIntro": "Araştırma iş birlikleri, akademik konular ve bilimsel yazılım üzerine iletişim için e-posta ile ulaşabilirsiniz.",
-      "hiddenSections": [],
+      "hiddenSections": [
+        "index:research_focus",
+        "index:selected"
+      ],
       "buttonOverrides": {
         "about:cv": {
           "hidden": true
